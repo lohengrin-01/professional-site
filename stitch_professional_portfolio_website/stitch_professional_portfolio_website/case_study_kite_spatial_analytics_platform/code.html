@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed-dim":"#bdc7d8","on-tertiary-fixed-variant":"#3e4755","secondary-fixed-dim":"#b7c7e8","on-tertiary-container":"#7b8494","inverse-surface":"#2f3132","primary-fixed":"#e2e2e6","on-surface-variant":"#45474a","secondary":"#505f7b","on-surface":"#1a1c1d","on-secondary-fixed":"#0b1b35","surface-tint":"#5d5e62","primary":"#000000","surface-bright":"#f9f9fb","on-error-container":"#93000a","surface-variant":"#e2e2e4","on-secondary":"#ffffff","on-secondary-fixed-variant":"#384762","outline":"#76777b","inverse-on-surface":"#f0f0f2","surface-dim":"#d9dadc","on-primary-fixed-variant":"#45474a","tertiary":"#000000","on-primary-fixed":"#1a1c1f","surface":"#f9f9fb","outline-variant":"#c6c6ca","primary-fixed-dim":"#c6c6ca","inverse-primary":"#c6c6ca","surface-container":"#edeef0","on-primary-container":"#838487","tertiary-container":"#121c29","on-error":"#ffffff","tertiary-fixed":"#d9e3f5","secondary-container":"#ceddff","on-primary":"#ffffff","on-tertiary":"#ffffff","surface-container-high":"#e8e8ea","error":"#ba1a1a","surface-container-low":"#f3f3f5","on-tertiary-fixed":"#121c29","surface-container-lowest":"#ffffff","secondary-fixed":"#d6e3ff","surface-container-highest":"#e2e2e4","on-background":"#1a1c1d","background":"#f9f9fb","error-container":"#ffdad6","primary-container":"#1a1c1f","on-secondary-container":"#52617e"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","margin-desktop":"4rem","space-3xl":"6rem","margin-tablet":"2.5rem","space-sm":"0.5rem","space-md":"1rem","gutter-desktop":"2.5rem","margin":"1.25rem","space-2xl":"4rem","gutter":"1.5rem","space-xs":"0.25rem","space-xl":"2.5rem"},fontFamily:{"headline-lg-mobile":["Newsreader"],"display":["Newsreader"],"body-md":["Hanken Grotesk"],"headline-lg":["Newsreader"],"display-mobile":["Newsreader"],"headline-sm":["Hanken Grotesk"],"headline-md":["Newsreader"],"body-sm":["Hanken Grotesk"],"label-sm":["JetBrains Mono"],"label-md":["JetBrains Mono"],"body-lg":["Hanken Grotesk"]},fontSize:{"headline-lg-mobile":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.015em","fontWeight":"400"}],"display":["4.5rem",{"lineHeight":"4.75rem","letterSpacing":"-0.03em","fontWeight":"400"}],"body-md":["1rem",{"lineHeight":"1.625rem","letterSpacing":"0","fontWeight":"400"}],"headline-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.02em","fontWeight":"400"}],"display-mobile":["2.75rem",{"lineHeight":"3rem","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.015em","fontWeight":"400"}],"body-sm":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"0.005em","fontWeight":"400"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.08em","fontWeight":"400"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.06em","fontWeight":"500"}],"body-lg":["1.125rem",{"lineHeight":"1.875rem","letterSpacing":"0","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-0"><a class="flex items-center gap-space-sm group focus:outline-none shrink-0" data-path="home" href="#"><img alt="Portfolio Monogram Logo" class="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrAnp-MIz9FACqH9YqrQmxSfzvh41Ztj5AS4l0JCwtgkG2EdOcdG3u81-yQf6VL7qgVq2-wLgZfzgXBz-qSE9HPW2TYrPNBFQAH7d5qfrl6DM5vTIHjNcgPdiVOi21TdLEZX1SFm3LYG3UPaCDqMty--zmuWH5LQgx8fXUEy0-JbfCWluVQxRe-xzyut7vEYvLE4HzE4l9ML0YsTb3OUldzCGu9DxGm6ivokQClhinNN"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight whitespace-nowrap">Alex Rivera <span class="font-body-sm text-body-sm text-on-surface-variant font-normal hidden sm:inline">— Portfolio</span></span></a><div class="hidden xl:flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container-low text-on-surface"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Available for new opportunities</span></div></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-medium rounded"><a class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded" data-path="home" href="#">Home</a><a class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded" data-path="projects" href="#">Projects</a><a class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded" data-path="project-detail" href="#">Case Study</a><a class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded" data-path="cv-resume" href="#">CV / Resume</a></nav><div class="flex items-center gap-space-md"><a class="px-space-md py-2 bg-primary text-on-primary font-body-sm text-body-sm rounded hover:bg-surface-tint hover:text-on-primary transition-all duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)]" data-path="contact" href="#">Get in touch</a><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(0,0,0,0.08)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYxapn256V1A2I7_34qIy1qVCfHeMY2GnhhGH2yfWYIFHXGR3BLUyWZW0rTzxpSb6obLivr0gZzs3eohzhSARJ8zDG5b37za8OSJe7XnXbAcKVilLDDChd-qYpmPD2p-qzazLo6VJltXXWANJ3IA1_w_zfAeoHs3SJjF-BxWX0dzDNLL9hg2K6HAM3Bh3BqsaxFTYvN-pzuQk-8lP7MvanlfviacsEwaG5uvc6NB4"/></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-14rem)]"><div class="flex flex-col w-full">
+<!-- Top Utility Context Bar -->
+<section class="w-full bg-surface-container-lowest border-b-0 shadow-sm">
+<div class="max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-md flex flex-wrap items-center justify-between gap-space-md">
+<!-- Breadcrumb & Back -->
+<div class="flex items-center gap-space-sm min-w-0">
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors py-1 px-2 rounded hover:bg-surface-container" data-path="projects" href="#">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>Index</span>
+</a>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Projects</span>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Kite — Spatial Analytics</span>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-space-sm">
+<span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Case Study · 12 Min Read
+        </span>
+<a class="inline-flex items-center gap-2 px-space-md py-1.5 bg-primary text-on-primary font-body-sm text-body-sm rounded hover:bg-surface-tint transition-all shadow-sm" href="#interactive-simulator">
+<span>Live Interactive Demo</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Editorial Hero Section -->
+<article class="max-w-[80rem] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop pt-space-xl pb-space-2xl">
+<!-- Badges & Taxonomy -->
+<div class="flex flex-wrap items-center gap-space-xs mb-space-lg">
+<span class="px-2.5 py-1 bg-surface-container text-on-surface font-label-sm text-label-sm rounded uppercase tracking-wider">
+        Staff Design Engineer &amp; Lead Architect
+      </span>
+<span class="px-2.5 py-1 bg-surface-container-high text-on-surface font-label-sm text-label-sm rounded uppercase tracking-wider">
+        Enterprise GIS &amp; WebGL
+      </span>
+<span class="px-2.5 py-1 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider">
+        Shipped Q3 2024
+      </span>
+</div>
+<!-- Monumental Headline -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<div class="lg:col-span-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-tight tracking-tight">
+          Architecting zero-latency spatial rendering for multi-terabyte LiDAR surveys.
+        </h1>
+<p class="mt-space-lg font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          Kite re-engineers browser-native geospatial exploration from the silicon up. By synthesizing WebGPU multi-threaded octrees with a quiet, cognitive-load-reducing telemetry HUD, we transformed dense environmental point-clouds from frozen offline renders into fluid, real-time planetary inquiries.
+        </p>
+</div>
+<!-- Quick Index Card / Spec Column -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Project Dossier</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">SPEC-084-24</span>
+</div>
+<div class="grid grid-cols-2 gap-space-md pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Role</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface mt-0.5">Principal Systems &amp; UX</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Client / Org</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface mt-0.5">Kite Geo Inc. (SF)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Timeline</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface mt-0.5">8 Mos · Q1–Q3 2024</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Status</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface mt-0.5 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Live in Production
+            </div>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1.5">Key Core Technologies</div>
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">WebGPU</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">Three.js</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">TypeScript</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">Rust/Wasm</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">React 19</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface font-label-sm text-label-sm rounded">Tailwind CSS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Impact KPIs -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mt-space-2xl">
+<div class="bg-surface-container-low p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Compute Speedup</span>
+<div class="my-space-sm font-display text-display text-on-surface leading-none tracking-tight">14.2x</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Render FPS acceleration on 85M+ vertex dense point-clouds via custom shader pipelines.</p>
+</div>
+<div class="bg-surface-container-low p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Throughput</span>
+<div class="my-space-sm font-display text-display text-on-surface leading-none tracking-tight">180k+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Concurrent active spatial vector queries processed per second without frame degradation.</p>
+</div>
+<div class="bg-surface-container-low p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Reliability SLA</span>
+<div class="my-space-sm font-display text-display text-on-surface leading-none tracking-tight">99.98%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mission-critical field telemetry uptime during catastrophic fire surveillance missions.</p>
+</div>
+<div class="bg-surface-container-low p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Velocity Gain</span>
+<div class="my-space-sm font-display text-display text-on-surface leading-none tracking-tight">-64%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Measured reduction in time-to-insight for environmental climate research teams.</p>
+</div>
+</div>
+</article>
+<!-- Interactive Simulation Canvas & Live Control Room Preview -->
+<section class="w-full bg-tertiary-container text-on-tertiary py-space-2xl" id="interactive-simulator">
+<div class="max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<!-- Simulation Controls Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest">Active Simulator Shell // Level-of-Detail Octree v3.2</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-tertiary">Cascade Caldera Volumetric LiDAR Scan</h2>
+</div>
+<!-- Mode Switches -->
+<div class="flex items-center gap-1.5 p-1 bg-tertiary rounded-lg self-start md:self-auto">
+<button class="px-3 py-1 text-label-sm font-label-sm rounded bg-surface-tint text-on-tertiary transition-all" id="btn-lidar" onclick="switchMode('lidar')">LiDAR Elevation</button>
+<button class="px-3 py-1 text-label-sm font-label-sm rounded text-on-tertiary-container hover:text-on-tertiary transition-all" id="btn-ortho" onclick="switchMode('ortho')">Satellite Multispectral</button>
+<button class="px-3 py-1 text-label-sm font-label-sm rounded text-on-tertiary-container hover:text-on-tertiary transition-all" id="btn-topo" onclick="switchMode('topo')">Contour Vectors</button>
+</div>
+</div>
+<!-- Simulation Display Window -->
+<div class="relative w-full rounded-xl overflow-hidden shadow-2xl bg-[#0c121b] aspect-[16/10] md:aspect-[21/10] min-h-[460px] flex flex-col justify-between p-space-md">
+<!-- Background Imagery Canvas / Fallback Preview -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-85 transition-opacity duration-500" data-alt="Photorealistic high-tech 3D GIS geospatial visualization dashboard showing a topographical aerial perspective of a mountain basin rendered with high density colored LiDAR point-clouds ranging from cyan to neon amber, overlaid with thin topological contour vector lines, scientific telemetry HUD elements, dark theme, cinematic elevation shading" id="simulation-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAROrvo80xPsImlNVjAyHikiPiXhjKd4x4yrqhW595Z7sECbsjIoDcYnTHAhE1VS0Gb01oaTGez4jANZo3uTR9thDHpWvYdlyN4pjp69jbRU0wvmke64pYfk69DnktNMt5WdTKMnuTAk5nerEBlp1DutBk98T45QKEPpsEn1N2ACthyGcLjkHC8hT6YDOnz9K_p9_6Q2mFD0OYqk4bcwSksh4YNycIXHO-hm9sWWHU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0c121b] via-transparent to-[#0c121b]/40"></div>
+<!-- Grid Overlay Pattern -->
+<svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="60" id="grid-pattern" patternunits="userSpaceOnUse" width="60">
+<path class="text-secondary-fixed" d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<circle class="text-secondary-container" cx="60" cy="60" fill="currentColor" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid-pattern)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Top Floating HUD Panel -->
+<div class="relative z-10 flex flex-wrap items-center justify-between gap-space-md bg-tertiary/80 backdrop-blur-md p-space-sm rounded-lg max-w-full">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg">explore</span>
+<span class="font-label-sm text-label-sm font-mono text-on-tertiary">44°12'09.4"N 121°46'14.2"W</span>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-on-tertiary-container font-label-sm text-label-sm">
+<span>FOV: 55°</span>
+<span>•</span>
+<span>ALT: 2,420m</span>
+<span>•</span>
+<span class="text-secondary-fixed" id="active-points">84.2M PTS</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-emerald-400 flex items-center gap-1 font-mono">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              60.0 FPS · 16.4ms
+            </span>
+<button class="px-2 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-on-tertiary text-label-sm font-label-sm transition-colors" onclick="toggleTelemetry()">
+              HUD Config
+            </button>
+</div>
+</div>
+<!-- Center Crosshair & Target Overlays -->
+<div class="relative z-10 flex items-center justify-center pointer-events-none select-none my-auto">
+<div class="relative flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border border-secondary-fixed/40 animate-ping absolute opacity-20"></div>
+<div class="w-10 h-10 rounded-full border border-secondary-fixed/70 flex items-center justify-center">
+<div class="w-1 h-1 bg-secondary-fixed rounded-full"></div>
+</div>
+<div class="absolute -top-6 font-label-sm text-label-sm text-secondary-fixed tracking-wider bg-tertiary/75 px-1.5 py-0.5 rounded backdrop-blur">
+              SECTOR 04: BASIN VOXEL DENSITY: 98.4%
+            </div>
+</div>
+</div>
+<!-- Bottom Simulation Controls: Timeline Scrubber & Layer Toggles -->
+<div class="relative z-10 bg-tertiary/85 backdrop-blur-md p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="w-7 h-7 flex items-center justify-center rounded bg-secondary text-on-secondary hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-colors" id="scrubber-play" onclick="togglePlay()">
+<span class="material-symbols-outlined text-base" id="play-icon">play_arrow</span>
+</button>
+<span class="font-label-sm text-label-sm font-mono text-on-tertiary" id="timestamp-readout">2024-08-14 14:30:00 PST</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container hidden md:inline">(SURVEY FLIGHT RUN #41)</span>
+</div>
+<!-- Voxel Heatmap Legend -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase">Elevation [m]</span>
+<div class="h-2 w-36 rounded-sm bg-gradient-to-r from-blue-500 via-emerald-400 via-yellow-400 to-rose-500"></div>
+<span class="font-label-sm text-label-sm font-mono text-on-tertiary">3,100</span>
+</div>
+</div>
+<!-- Slider Range Track -->
+<div class="w-full flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-mono">T-0h</span>
+<input class="w-full h-1.5 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary-fixed" id="timeline-range" max="100" min="0" oninput="handleTimeScrub(this.value)" type="range" value="62"/>
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-mono">T+48h</span>
+</div>
+</div>
+</div>
+<!-- Simulation Caption & Architecture Callout -->
+<div class="mt-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between text-on-tertiary-container text-body-sm font-body-sm gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-secondary-fixed">memory</span>
+<span>GPU Memory footprint: 1.14 GB static VRAM / 60 FPS pinned via dynamic LOD spatial partitioning</span>
+</div>
+<div class="font-label-sm text-label-sm font-mono">INTERACTIVE FIG 1.0 — REAL-TIME SATELLITE ENGINE</div>
+</div>
+</div>
+</section>
+<!-- Narrative Context: The Legacy Bottleneck & Challenge -->
+<section class="max-w-[80rem] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-3xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+<!-- Left Column: Chapter Index & Abstract -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="font-label-md text-label-md uppercase tracking-wider text-secondary">
+          01 // The Problem Space
+        </div>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          The paralyzing latency of traditional GIS workflows.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Environmental scientists, disaster response commanders, and urban planners were constrained by legacy desktop GIS suites. Gigabyte-scale point-clouds demanded overnight offline pre-rendering, turning rapid decisions during wildfires or floods into high-stakes guessing games.
+        </p>
+<!-- Persona Highlight Card -->
+<div class="bg-surface-container-low p-space-md rounded-lg mt-space-md">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1">Target Persona</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Dr. Elena Chen</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Chief Hydrologist, Pacific Northwest Wildfire Taskforce</div>
+<blockquote class="mt-space-md font-display-mobile text-on-surface italic text-base leading-snug">
+            "Before Kite, if we received a fresh drone LiDAR scan at 3:00 AM, my team had to wait until 7:30 AM just to slice through the canopy and detect soil moisture variance. We needed instant answers in seconds, not coffee breaks."
+          </blockquote>
+</div>
+</div>
+<!-- Right Column: Comparative Audit Breakdown -->
+<div class="lg:col-span-8 flex flex-col justify-center">
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-lg">
+            Operational Comparison: Legacy Workflows vs. Kite Next-Gen Engine
+          </h3>
+<div class="space-y-space-md">
+<!-- Item 1 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md p-space-md bg-surface-container-low rounded-lg">
+<div class="md:col-span-3 font-label-md text-label-md uppercase text-on-surface-variant">Data Ingestion</div>
+<div class="md:col-span-4 font-body-sm text-body-sm text-error font-medium">
+                Legacy: 45–120 min batch processing &amp; indexed format conversion on local workstation.
+              </div>
+<div class="md:col-span-5 font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                Kite: Zero-conversion streaming parser; immediate ingestion at network line rate (10Gbps).
+              </div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md p-space-md bg-surface-container-low rounded-lg">
+<div class="md:col-span-3 font-label-md text-label-md uppercase text-on-surface-variant">Viewport Framerate</div>
+<div class="md:col-span-4 font-body-sm text-body-sm text-error font-medium">
+                Legacy: 4–8 FPS with frequent freeze-ups when zooming into high-density canopies.
+              </div>
+<div class="md:col-span-5 font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                Kite: Pinned 60.0 FPS WebGPU compute pipeline with dynamic frustum culling.
+              </div>
+</div>
+<!-- Item 3 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md p-space-md bg-surface-container-low rounded-lg">
+<div class="md:col-span-3 font-label-md text-label-md uppercase text-on-surface-variant">User Interaction</div>
+<div class="md:col-span-4 font-body-sm text-body-sm text-error font-medium">
+                Legacy: Byzantine toolbars with 400+ unorganized desktop icon grids.
+              </div>
+<div class="md:col-span-5 font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                Kite: Contextual radial HUD; collapsible Swiss ergonomics; gesture-driven point inspection.
+              </div>
+</div>
+<!-- Item 4 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md p-space-md bg-surface-container-low rounded-lg">
+<div class="md:col-span-3 font-label-md text-label-md uppercase text-on-surface-variant">Field Collaboration</div>
+<div class="md:col-span-4 font-body-sm text-body-sm text-error font-medium">
+                Legacy: Single-user desktop licenses; manual emailing of 20GB project files.
+              </div>
+<div class="md:col-span-5 font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                Kite: Multi-cursor operational room synchronization with live spatial vector annotations.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Architecture & System Pipeline Section -->
+<section class="w-full bg-surface-container-low py-space-3xl">
+<div class="max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
+<div class="max-w-2xl">
+<div class="font-label-md text-label-md uppercase tracking-wider text-secondary mb-1">
+            02 // The Technical Architecture
+          </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+            Three foundational pillars for zero-latency spatial reasoning.
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+          Balancing heavy parallelized compute with pristine typographic hierarchy and distraction-free spatial navigation.
+        </p>
+</div>
+<!-- 3 Architecture Pillars -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-2xl">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-on-secondary-fixed mb-space-md">
+<span class="material-symbols-outlined text-xl">speed</span>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-mono">01. COMPUTE SHADING</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-space-sm">Sub-50ms WebGPU Shading Pipeline</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              We bypassed traditional CPU-bound point iteration by writing custom WGSL (WebGPU Shading Language) kernels. Point-clouds are dynamically indexed into hierarchical octrees within GPU storage buffers, discarding millions of off-screen points in 2.1 milliseconds.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant font-mono">
+            BENCHMARK: 120M VTX @ 60FPS
+          </div>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface mb-space-md">
+<span class="material-symbols-outlined text-xl">dashboard_customize</span>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-mono">02. ERGONOMICS</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-space-sm">Swiss Minimalist HUD Interface</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Geospatial maps often drown in visual noise. We engineered a contextual, floating HUD philosophy inspired by aviation flight instruments. Tools remain translucent and tucked away until spatial hover or selection intents activate focused parameter blades.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant font-mono">
+            MAX VIEWPORT VISIBILITY: 94.2%
+          </div>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface mb-space-md">
+<span class="material-symbols-outlined text-xl">group_work</span>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-mono">03. COLLABORATION</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-space-sm">Multi-User Room Viewports</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Spatial decisions are rarely unilateral. Using CRDTs (Conflict-free Replicated Data Types) and WebSocket sync, multiple geoscientists can independently scrub through cross-sections or pin geological hazards with sub-second collaborative vector convergence.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant font-mono">
+            SYNC LATENCY: &lt; 28MS P99
+          </div>
+</div>
+</div>
+<!-- Interactive System Pipeline Diagram -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-mono">Interactive Architecture Flow</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">End-to-End LiDAR Ingestion &amp; Render Lifecycle</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Click stages below to inspect subsystem specifications</span>
+</div>
+<!-- Flow Nodes -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<!-- Node 1 -->
+<button class="pipeline-node text-left p-space-md rounded-lg bg-surface-container-high transition-all" id="pipe-ingest" onclick="inspectPipeline('ingest')">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-mono text-secondary font-bold">01 // INGESTION</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">cloud_download</span>
+</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">LAZ / Cloud-Optimized GeoTIFF</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Parallel HTTP range chunking into Wasm memory buffers.</p>
+</button>
+<!-- Node 2 -->
+<button class="pipeline-node text-left p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high transition-all" id="pipe-octree" onclick="inspectPipeline('octree')">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-mono text-on-surface-variant font-bold">02 // INDEXING</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">account_tree</span>
+</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Dynamic Octree Bounding</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Spatial voxel partitioning computed on WebWorker threads.</p>
+</button>
+<!-- Node 3 -->
+<button class="pipeline-node text-left p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high transition-all" id="pipe-webgpu" onclick="inspectPipeline('webgpu')">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-mono text-on-surface-variant font-bold">03 // COMPUTE</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">developer_board</span>
+</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">WebGPU Hardware Kernels</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Multi-pass frustum cull &amp; elevation shader interpolation.</p>
+</button>
+<!-- Node 4 -->
+<button class="pipeline-node text-left p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high transition-all" id="pipe-canvas" onclick="inspectPipeline('canvas')">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-mono text-on-surface-variant font-bold">04 // VIEWPORT</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">display_settings</span>
+</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Interactive Canvas HUD</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Zero-copy display at display refresh rate (120Hz compatible).</p>
+</button>
+</div>
+<!-- Dynamic Spec Display Panel -->
+<div class="mt-space-md p-space-md bg-surface-container-lowest rounded-lg text-on-surface font-mono text-label-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md" id="pipeline-spec-box">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-bold text-on-surface" id="pipeline-spec-title">STAGE 01: Multi-threaded Ingestion Engine</span>
+<span class="text-on-surface-variant hidden md:inline">—</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm font-normal" id="pipeline-spec-desc">Extracts compressed coordinate deltas using Rust compiled to WebAssembly with SIMD parallel instructions.</span>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm" id="pipeline-spec-tag">THROUGHPUT: 1.2 GB/s</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Deep Dive: Design Details & Micro-Interactions -->
+<section class="max-w-[80rem] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-3xl">
+<div class="mb-space-2xl">
+<div class="font-label-md text-label-md uppercase tracking-wider text-secondary mb-1">
+        03 // Interaction Craft &amp; Design Details
+      </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+        Bespoke micro-surfaces calibrated for cognitive clarity.
+      </h2>
+<p class="mt-space-sm font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Every tool was built from atomic spatial primitives. Rather than mimicking desktop CAD clutter, each control responds proportionally to cursor velocity, spatial zoom depth, and task taxonomy.
+      </p>
+</div>
+<!-- Feature Showcase Grid -->
+<div class="space-y-space-3xl">
+<!-- Feature 1: Temporal Timeline & Bookmark Keyframing -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-5 order-2 lg:order-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-mono">MODULE 01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 mb-space-sm">
+            Bi-Directional Temporal Scrubbing
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Environmental change analysis requires immediate historical overlay comparisons. The Kite timeline scrubber links multispectral satellite imagery directly to drone LiDAR capture dates, allowing field researchers to drag across 10 years of forest canopy degradation in real time.
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Smooth interpolation between temporal point-cloud snapshots</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Keyframe bookmarks with spatial coordinate deep-linking</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Differential volume calculation tooltip on timeline hover</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2 bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<img class="w-full rounded-lg aspect-[16/9] object-cover shadow-inner" data-alt="Editorial interface mockup of a high-tech temporal timeline scrubber UI showing historical comparison bookmarks, LiDAR density heatmaps, and clean Swiss typography typography with high contrast monospaced timecode readouts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNUxylV9NPfb0OPh3Eg2-YQ53rK2I-kbAPJsBGDcVZ0gNZWlD8ZgaTpE6xQ2vaccvcjc99lEDZD0WWxjDlIZIWslK0as2uG_q6-QmCkskHcA_9jTHpq7wTiBJdYELnaeDYXCFUutWMFQ0ZLWcg0-n8VJ4BasvsDXQFqvK4JS4TfpBYfgtF45wTwX0MokBLznd3W5PI-_CG5YQgA-pUYjKSNGl-97DO0hJ3OTZ3C58"/>
+</div>
+</div>
+<!-- Feature 2: Volumetric Point-Cloud Slicing & Elevation Inspector -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<img class="w-full rounded-lg aspect-[16/9] object-cover shadow-inner" data-alt="Technical 3D computer graphics visualization showing an interactive cross-section clipping plane cutting through a mountain geological formation, exposing internal point-cloud strata in vivid scientific rainbow false colors against a clean dark slate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS1GcOoBhZvTZktDEEaCTAOUGWD8ndcrpRETu5QOmqNXs9V_RcTo3ZwFRmkNqFlrhcjAklO9mwBldKyeaFZ099o2GfXJleEzhVuD5QUHnYoD_TkCMNBHhbv6qBRXx8KgM2WiusORsUAL7rKZ4eLybuByQ_Jq3ev4FZmq04reKuFT035iyTRWhxA6CtE4q50BozXCV3BuCYRVUXiXSj8V8K1zkbBIhgaFgw7BrLmw4"/>
+</div>
+<div class="lg:col-span-5">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-mono">MODULE 02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 mb-space-sm">
+            Volumetric Cross-Section Inspector
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Geoscientists frequently need to isolate sub-surface geological strata. We designed a dual-handled spatial clipping plane widget that allows users to slice through millions of voxels at arbitrary angles while displaying instantaneous cross-sectional density histograms.
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Sub-pixel plane translation powered by WebGPU vertex discard</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Real-time cross-sectional elevation profile generation</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>One-click export to GeoJSON, LAS, and CSV spatial matrices</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Feature 3: High-Density Telemetry & Attribute Inspector -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-5 order-2 lg:order-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-mono">MODULE 03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 mb-space-sm">
+            Instantaneous Attribute Table &amp; Fuzzy Filter
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Raw spatial vectors are only as valuable as their associated telemetry metadata. We engineered a virtualized data table capable of rendering 500,000 geospatial entity rows with zero scroll jitter, synced bidirectionally with the 3D viewport canvas.
+          </p>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Sub-millisecond fuzzy search filtering across 40+ scalar fields</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Bi-directional hover highlighting between table rows and 3D pins</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check</span>
+<span>Monospaced tabular figures with strict Swiss alignment grids</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2 bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<img class="w-full rounded-lg aspect-[16/9] object-cover shadow-inner" data-alt="Editorial product UI screenshot of a high density scientific metadata table showing geological telemetry data rows, latitude longitude coordinates, altitude values, and categorical hazard flags styled in minimalist dark slate and crisp white typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcezNFPqHsGyYEXGEXsXYBbcRL2gib35ts9UUaPcdCw6y7ToIYrDbQtC04FuQmP3SDAhMQlmPMIdMqdSb0sO5GCgF1IeQGeunlbAQtsU05tHRGuBQQ9f2A2DbIGhtYd8C0Z1ps7mu51-RKq-06bUi1CnslW2R0lMG3QtAPF_q3EGwyfyLFeiCm_-Chc6qsobkull9e9JU4BpWAYMXzv7_M9wCm0UglCHDExrKjhQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Engineering Retrospective & Key Takeaways -->
+<section class="w-full bg-surface-container-lowest py-space-3xl shadow-sm">
+<div class="max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="max-w-3xl mb-space-xl">
+<div class="font-label-md text-label-md uppercase tracking-wider text-secondary mb-1">
+          04 // Retrospective &amp; Learnings
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+          Design engineering at the frontier of browser hardware capabilities.
+        </h2>
+<p class="mt-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Building Kite reinforced our conviction that performance is not a late-stage engineering optimization—it is the foundational design primitive for exploratory tools.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<!-- Retrospective 1 -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">science</span>
+<span>01 / The Perceptual Illusion of Instantaneity</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Progressive LOD beats eager full-res waiting</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Early prototypes attempted to download full point-cloud fidelity prior to rendering. Users perceived the app as sluggish despite high raw network bandwidth. By transitioning to a progressive sparse-voxel octree that renders a coarse silhouette in 12ms and refines continuously, perceived responsiveness skyrocketed by 400%.
+          </p>
+</div>
+<!-- Retrospective 2 -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">visibility</span>
+<span>02 / Ergonomics in Dark-Room Control Centers</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Designing for midnight emergency operations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Emergency response command centers often operate in dim light conditions. Standard high-contrast white interfaces induce severe pupillary fatigue. We calibrated an ultra-low luminance slate palette (`#0C121B`) paired with high-contrast text tokens, ensuring sustained readability over 14-hour operational shifts without glare.
+          </p>
+</div>
+<!-- Retrospective 3 -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">sync_problem</span>
+<span>03 / Multi-Threaded State Synchronization</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Keeping the UI thread completely unburdened</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            A single frame drop during camera pitch or yaw immediately breaks the illusion of physical tangibility. We enforced a strict architectural separation: zero mathematical coordinate transforms are permitted on the React render thread. All calculations live within dedicated SharedArrayBuffer WebWorkers.
+          </p>
+</div>
+<!-- Retrospective 4 -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">accessibility_new</span>
+<span>04 / Accessibility for Spatial Colorblindness</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Beyond rainbow color scales (Jet/Turbo)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Traditional LiDAR elevation visualizations use rainbow maps that distort gradient steepness and are indecipherable to deuteranopia or protanopia observers. Kite ships with mathematically uniform viridis and cividis colormaps as default presets, with contour line overlays providing redundant topological cues.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Project Navigation Pager -->
+<section class="max-w-[80rem] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-2xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Previous Project Card -->
+<a class="group p-space-xl rounded-xl bg-surface-container-lowest hover:bg-surface-container-low shadow-sm transition-all flex flex-col justify-between" data-path="project-detail" href="#">
+<div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span>Previous Case Study</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-space-sm group-hover:text-secondary transition-colors">
+            Aura — Cross-Platform Design System
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Unifying multi-brand token pipelines for 4.2M active enterprise desktop and mobile users.
+          </p>
+</div>
+<div class="mt-space-lg font-label-sm text-label-sm text-secondary font-mono">
+          DESIGN SYSTEMS · TOKENS · 2023
+        </div>
+</a>
+<!-- Next Project Card -->
+<a class="group p-space-xl rounded-xl bg-surface-container-lowest hover:bg-surface-container-low shadow-sm transition-all flex flex-col justify-between text-right md:text-left" data-path="project-detail" href="#">
+<div>
+<div class="flex items-center justify-end md:justify-start gap-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span>Next Case Study</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-space-sm group-hover:text-secondary transition-colors">
+            Chronicle — Real-time Autonomous Trading Terminal
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Ultra-low-latency financial interfaces for high-frequency algorithmic derivatives desks.
+          </p>
+</div>
+<div class="mt-space-lg font-label-sm text-label-sm text-secondary font-mono">
+          FINTECH · WEBGL · 2024
+        </div>
+</a>
+</div>
+</section>
+<!-- Collaborative Inquiry & Contact Callout -->
+<section class="max-w-[80rem] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop pb-space-3xl">
+<div class="bg-primary text-on-primary p-space-xl md:p-space-2xl rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-xl shadow-xl">
+<div class="max-w-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container font-mono">AVAILABLE FOR CONSULTING &amp; STAFF ROLES</span>
+<h2 class="font-headline-md text-headline-md text-on-primary mt-space-xs">
+          Have an ambitious spatial or complex interface challenge?
+        </h2>
+<p class="mt-space-sm font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+          I partner with frontier teams to architect mission-critical software, custom WebGPU graphics pipelines, and precision design systems.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full md:w-auto">
+<a class="w-full sm:w-auto text-center px-space-xl py-3 rounded bg-on-primary text-primary font-body-sm text-body-sm font-semibold hover:bg-surface-bright transition-all shadow-md" data-path="contact" href="#">
+          Start a Conversation
+        </a>
+<a class="w-full sm:w-auto text-center px-space-md py-3 rounded bg-primary-container text-on-primary font-body-sm text-body-sm hover:bg-surface-container-highest/20 transition-all font-mono" href="mailto:alex@example.com">
+          alex@example.com
+        </a>
+</div>
+</div>
+</section>
+<!-- Micro-Interaction Scripts -->
+<script>
+    // Simulator Mode Switcher
+    function switchMode(mode) {
+      const img = document.getElementById('simulation-image');
+      const btnLidar = document.getElementById('btn-lidar');
+      const btnOrtho = document.getElementById('btn-ortho');
+      const btnTopo = document.getElementById('btn-topo');
+      const points = document.getElementById('active-points');
+
+      [btnLidar, btnOrtho, btnTopo].forEach(b => {
+        b.className = "px-3 py-1 text-label-sm font-label-sm rounded text-on-tertiary-container hover:text-on-tertiary transition-all";
+      });
+
+      if (mode === 'lidar') {
+        btnLidar.className = "px-3 py-1 text-label-sm font-label-sm rounded bg-surface-tint text-on-tertiary transition-all";
+        if (img) img.style.filter = "hue-rotate(0deg) contrast(110%)";
+        if (points) points.innerText = "84.2M PTS";
+      } else if (mode === 'ortho') {
+        btnOrtho.className = "px-3 py-1 text-label-sm font-label-sm rounded bg-surface-tint text-on-tertiary transition-all";
+        if (img) img.style.filter = "saturate(160%) brightness(95%)";
+        if (points) points.innerText = "SATELLITE 15CM/PX";
+      } else if (mode === 'topo') {
+        btnTopo.className = "px-3 py-1 text-label-sm font-label-sm rounded bg-surface-tint text-on-tertiary transition-all";
+        if (img) img.style.filter = "grayscale(100%) invert(20%) contrast(150%)";
+        if (points) points.innerText = "1.4M VECTORS";
+      }
+    }
+
+    // Pipeline Stage Inspector
+    const pipelineData = {
+      ingest: {
+        title: "STAGE 01: Multi-threaded Ingestion Engine",
+        desc: "Extracts compressed coordinate deltas using Rust compiled to WebAssembly with SIMD parallel instructions.",
+        tag: "THROUGHPUT: 1.2 GB/s"
+      },
+      octree: {
+        title: "STAGE 02: Dynamic Spatial Octree Indexing",
+        desc: "Builds a balanced hierarchical spatial partition tree in WebWorker threads to enforce progressive level-of-detail.",
+        tag: "LATENCY: 4.8ms"
+      },
+      webgpu: {
+        title: "STAGE 03: WebGPU WGSL Compute Shaders",
+        desc: "Parallelized vertex frustum culling directly in hardware buffers. Discards 85% of non-visible points pre-rasterization.",
+        tag: "OCCLUSION: 99.4%"
+      },
+      canvas: {
+        title: "STAGE 04: Zero-Copy Canvas Presentation",
+        desc: "Blits high dynamic range floating-point color buffers to the screen using requestAnimationFrame with delta-time smoothing.",
+        tag: "RATE: 60.0 FPS"
+      }
+    };
+
+    function inspectPipeline(stage) {
+      const nodes = ['pipe-ingest', 'pipe-octree', 'pipe-webgpu', 'pipe-canvas'];
+      nodes.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = "pipeline-node text-left p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high transition-all";
+        }
+      });
+      const activeEl = document.getElementById('pipe-' + stage);
+      if (activeEl) {
+        activeEl.className = "pipeline-node text-left p-space-md rounded-lg bg-surface-container-high transition-all";
+      }
+
+      const data = pipelineData[stage];
+      if (data) {
+        document.getElementById('pipeline-spec-title').innerText = data.title;
+        document.getElementById('pipeline-spec-desc').innerText = data.desc;
+        document.getElementById('pipeline-spec-tag').innerText = data.tag;
+      }
+    }
+
+    // Scrubber Time Simulation
+    let isPlaying = false;
+    let playInterval = null;
+
+    function togglePlay() {
+      const icon = document.getElementById('play-icon');
+      const slider = document.getElementById('timeline-range');
+      isPlaying = !isPlaying;
+
+      if (isPlaying) {
+        if (icon) icon.innerText = "pause";
+        playInterval = setInterval(() => {
+          let val = parseInt(slider.value) + 1;
+          if (val > 100) val = 0;
+          slider.value = val;
+          handleTimeScrub(val);
+        }, 120);
+      } else {
+        if (icon) icon.innerText = "play_arrow";
+        clearInterval(playInterval);
+      }
+    }
+
+    function handleTimeScrub(val) {
+      const readout = document.getElementById('timestamp-readout');
+      const hour = Math.floor((val / 100) * 48);
+      const formatted = "2024-08-" + (14 + Math.floor(hour / 24)) + " " + String(hour % 24).padStart(2, '0') + ":30:00 PST";
+      if (readout) readout.innerText = formatted;
+    }
+
+    function toggleTelemetry() {
+      const readout = document.getElementById('active-points');
+      if (readout) {
+        readout.innerText = readout.innerText.includes('84.2M') ? '112.8M PTS (BURST)' : '84.2M PTS';
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-3xl"><div class="max-w-[80rem] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-2xl"><div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-xl"><div class="space-y-space-xs"><div class="font-headline-sm text-headline-sm text-on-surface">Alex Rivera</div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Staff Design Engineer and Creative Technologist building precision interfaces, computational systems, and editorial software experiences.</p></div><div class="flex flex-wrap items-center gap-space-lg font-label-md text-label-md uppercase tracking-wider"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://github.com" rel="noreferrer" target="_blank">GitHub</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://linkedin.com" rel="noreferrer" target="_blank">LinkedIn</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://x.com" rel="noreferrer" target="_blank">X/Twitter</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://substack.com" rel="noreferrer" target="_blank">Substack</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="mailto:alex@example.com">Email</a></div></div><div class="mt-space-2xl pt-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md text-on-surface-variant"><div class="flex items-center gap-space-sm font-label-sm text-label-sm"><span class="material-symbols-outlined text-base">schedule</span><span>San Francisco, CA · 10:42 AM PST (UTC-8)</span></div><div class="font-label-sm text-label-sm">© 2025 Alex Rivera. Crafted with precision.</div></div></div></footer></body></html>
