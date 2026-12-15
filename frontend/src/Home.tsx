@@ -7,7 +7,7 @@ import {
   Plus,
 } from 'lucide-react'
 import { disciplines, profile, type Language } from './content/profile'
-import { projects, sampleArticles, translations } from './content/projects'
+import { projects, sampleArticles, categories } from './content/projects'
 
 type Props = { lang: Language }
 
@@ -127,12 +127,8 @@ function SelectedWork({ lang }: Props) {
       <Heading
         lang={lang}
         index="02"
-        title={es ? 'Casos de estudio' : 'Selected Case Studies'}
-        note={
-          es
-            ? 'Ejemplos de maquetación de Stitch. Los proyectos reales se incorporarán más adelante.'
-            : 'Sample projects for the Stitch layout. Real case studies will follow.'
-        }
+        title={es ? 'Proyectos destacados' : 'Selected Projects'}
+        note={es ? 'Las imágenes son ilustrativas.' : 'Images are illustrative.'}
       />
       <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
         {projects
@@ -143,25 +139,25 @@ function SelectedWork({ lang }: Props) {
               className="panel group flex flex-col overflow-hidden first:md:col-span-2 first:lg:grid first:lg:grid-cols-12"
             >
               <div className="overflow-hidden lg:col-span-7">
-                <img
-                  src={p.image}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[1.92] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+                {p.image && (
+                  <img
+                    src={p.image}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[1.92] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                )}
               </div>
               <div
                 className={`flex flex-1 flex-col gap-4 p-6 lg:col-span-5 ${i === 0 ? 'lg:p-10' : ''}`}
               >
-                <p className="label">
-                  {p.id} {p.demo && (es ? '· Ejemplo' : '· Sample')}
-                </p>
+                <p className="label">{categories[p.category][lang]}</p>
                 <h3>{p.title[lang]}</h3>
                 <p className="text-muted">{p.description[lang]}</p>
                 <ul className="flex flex-wrap gap-2">
                   {p.tags.map((tag) => (
-                    <li className="label bg-panel px-2 py-1" key={tag}>
-                      {lang === 'es' ? (translations[tag] ?? tag) : tag}
+                    <li className="label bg-panel px-2 py-1" key={tag.en}>
+                      {tag[lang]}
                     </li>
                   ))}
                 </ul>

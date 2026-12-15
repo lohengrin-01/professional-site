@@ -1,14 +1,8 @@
+import { personalProjects } from './content/projects'
 import { ArrowRight, Printer, Layers, GraduationCap, Award, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { profile, type Language } from './content/profile'
-import {
-  summary,
-  skills,
-  education,
-  certificates,
-  personalProjects,
-  languages,
-} from './content/resume'
+import { summary, skills, education, certificates, languages } from './content/resume'
 import { experiences } from './content/experiences'
 
 type Props = { lang: Language }
@@ -209,7 +203,7 @@ export default function Resume({ lang }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               {personalProjects.map((project) => (
                 <article key={project.id} className="rounded-lg bg-panel p-6">
-                  <h3 className="mb-3 font-sans text-lg font-semibold">{project.name[lang]}</h3>
+                  <h3 className="mb-3 font-sans text-lg font-semibold">{project.title[lang]}</h3>
                   <p className="text-sm leading-relaxed text-muted">{project.description[lang]}</p>
                 </article>
               ))}

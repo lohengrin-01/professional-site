@@ -93,22 +93,3 @@ export const certificates = [
     year: 2022,
   },
 ]
-
-export const personalProjects = [
-  {
-    id: 'fraudwatch',
-    name: text('FraudWatch', 'FraudWatch'),
-    description: text(
-      'An application in development for simulating transactions and monitoring fraud alerts.',
-      'Aplicación en desarrollo para simular transacciones y monitorear alertas de fraude.',
-    ),
-  },
-  {
-    id: 'predictive',
-    name: text('Predictive models', 'Modelos predictivos'),
-    description: text(
-      'Trained and validated models for customer churn, credit risk and price prediction. Documented metrics in notebooks.',
-      'Entrené y validé modelos de abandono de clientes, riesgo crediticio y predicción de precios. Documenté las métricas en notebooks.',
-    ),
-  },
-]

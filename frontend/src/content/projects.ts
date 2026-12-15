@@ -3,79 +3,169 @@ import finance from '../assets/finance.jpg'
 import canvas from '../assets/canvas.jpg'
 import { text, type Localized } from './profile'
 
-export const translations: Record<string, string> = {
-  NLP: 'PLN',
-  Classification: 'Clasificación',
-  'Time series': 'Series temporales',
-  Vision: 'Visión',
-  'AI agents': 'Agentes de IA',
+export const categories = {
+  ai: text('Generative AI', 'IA generativa'),
+  automation: text('Automation', 'Automatización'),
+  data: text('Data science', 'Ciencia de datos'),
+  analytics: text('Analytics', 'Analítica'),
 }
 
-interface Project {
+export type Category = keyof typeof categories
+export interface Project {
   id: string
-  featured: boolean
-  demo: boolean
-  image: string
+  category: Category
+  layout: 'lead' | 'card' | 'wide' | 'row'
+  featured?: boolean
+  image?: string
+  company?: string
   title: Localized
   description: Localized
-  tags: string[]
   detail: Localized
+  tags: Localized[]
+  metrics?: { value: string; label: Localized }[]
 }
 
-// Example content for the Stitch layout. Replace with verified projects.
 export const projects: Project[] = [
   {
-    id: 'linearis',
+    id: 'events',
+    category: 'automation',
+    layout: 'lead',
     featured: true,
-    demo: true,
     image: workflow,
-    title: text(
-      'Issue tracking and workflow automation',
-      'Gestión de incidencias y automatización de tareas',
-    ),
+    company: 'Liderman',
+    title: text('Event logging and data cleanup', 'Registro de Eventos'),
     description: text(
-      'A workspace that suggests categories for incoming issues and routes them to the right team.',
-      'Un espacio de trabajo que sugiere categorías para las incidencias y las asigna al equipo correspondiente.',
+      'A team of 20 people logged 300–400 events a week. Preparing the data required manual cleanup.',
+      'Un equipo de 20 personas registraba entre 300 y 400 eventos por semana. Preparar los datos requería depuración manual.',
     ),
-    tags: ['NLP', 'Python', 'Classification'],
     detail: text(
-      'Compare suggestions against manually assigned labels. Send low-confidence predictions to a reviewer.',
-      'Comparar las sugerencias con etiquetas manuales. Enviar a revisión las predicciones con baja confianza.',
+      'I automated ten fields in the event log, saving the team two to five hours of cleanup each week.',
+      'Automaticé diez campos del registro y reduje el tiempo de depuración entre dos y cinco horas por semana.',
     ),
+    tags: [text('Data quality', 'Calidad de datos'), text('Automation', 'Automatización')],
+    metrics: [
+      { value: '300–400', label: text('Events/week', 'Eventos/semana') },
+      { value: '10', label: text('Automated fields', 'Campos automáticos') },
+      { value: '2–5 h', label: text('Saved/week', 'Ahorro semanal') },
+    ],
   },
   {
-    id: 'vanguardiq',
+    id: 'reports',
+    category: 'ai',
+    layout: 'card',
     featured: true,
-    demo: true,
-    image: finance,
-    title: text('Portfolio analytics and forecasting', 'Análisis y proyección de carteras'),
-    description: text(
-      'A dashboard for comparing historical performance with time series forecasts.',
-      'Un panel que compara el rendimiento histórico con pronósticos de series temporales.',
-    ),
-    tags: ['Time series', 'SQL', 'Python'],
-    detail: text(
-      'Evaluate each forecast using only information available on the prediction date.',
-      'Evaluar cada pronóstico usando solo la información disponible en la fecha de predicción.',
-    ),
-  },
-  {
-    id: 'cortex',
-    featured: true,
-    demo: true,
     image: canvas,
-    title: text('Multimodal generative AI canvas', 'Lienzo de IA generativa multimodal'),
+    company: 'Liderman',
+    title: text('WhatsApp reporting agent', 'Agente de reportes en WhatsApp'),
     description: text(
-      'A visual editor for connecting text and image models and comparing their outputs.',
-      'Un editor visual para conectar modelos de texto e imagen y comparar sus resultados.',
+      'Three managers at Tambo could look up events directly from WhatsApp.',
+      'Tres responsables de Tambo podían consultar eventos directamente desde WhatsApp.',
     ),
-    tags: ['LLMs', 'Vision', 'AI agents'],
     detail: text(
-      'Keep inputs and model settings together so each experiment can be repeated and reviewed.',
-      'Guardar entradas y parámetros del modelo para poder repetir y revisar cada experimento.',
+      'I built an AI agent that also provided daily, weekly and monthly reports in the conversation.',
+      'Implementé un agente de IA que también entregaba reportes diarios, semanales y mensuales en la conversación.',
     ),
+    tags: [text('WhatsApp', 'WhatsApp'), text('AI agents', 'Agentes de IA')],
+  },
+  {
+    id: 'predictive',
+    category: 'data',
+    layout: 'card',
+    featured: true,
+    image: finance,
+    title: text('Predictive models', 'Modelos predictivos'),
+    description: text(
+      'I trained and validated models for customer churn, credit risk and price prediction.',
+      'Entrené y validé modelos de abandono de clientes, riesgo crediticio y predicción de precios.',
+    ),
+    detail: text(
+      'I documented the evaluation metrics for each model in notebooks.',
+      'Documenté las métricas de evaluación de cada modelo en notebooks.',
+    ),
+    tags: [text('Model validation', 'Validación de modelos'), text('Notebooks', 'Notebooks')],
+  },
+  {
+    id: 'auralis',
+    category: 'ai',
+    layout: 'card',
+    company: 'Liderman',
+    title: text('Auralis · Voice agent', 'Auralis · Agente de voz'),
+    description: text(
+      'I developed a prototype voice agent for meetings.',
+      'Desarrollé un prototipo de agente de voz para reuniones.',
+    ),
+    detail: text(
+      'This R&D project explored voice as an interface for interacting with an AI agent during meetings.',
+      'Este proyecto de I+D exploró la voz como interfaz para interactuar con un agente de IA durante reuniones.',
+    ),
+    tags: [text('Voice', 'Voz'), text('Prototype', 'Prototipo')],
+  },
+  {
+    id: 'drawings',
+    category: 'automation',
+    layout: 'card',
+    company: 'Shine Solar',
+    title: text('Electrical drawing automation', 'Automatización de planos eléctricos'),
+    description: text(
+      'I automated electrical drawing generation in AutoCAD.',
+      'Automaticé la generación de planos eléctricos en AutoCAD.',
+    ),
+    detail: text(
+      'I combined Excel, VBA and AutoLISP. The design team’s productivity increased by 40%.',
+      'Combiné Excel, VBA y AutoLISP. La productividad del equipo de diseño aumentó un 40 %.',
+    ),
+    tags: ['AutoCAD', 'Excel', 'VBA', 'AutoLISP'].map((t) => text(t, t)),
+  },
+  {
+    id: 'fraudwatch',
+    category: 'analytics',
+    layout: 'wide',
+    title: text('FraudWatch', 'FraudWatch'),
+    description: text(
+      'An application in development for simulating transactions and monitoring fraud alerts.',
+      'Aplicación en desarrollo para simular transacciones y monitorear alertas de fraude.',
+    ),
+    detail: text(
+      'The project focuses on testing alert monitoring with simulated transactions.',
+      'El proyecto se centra en probar el seguimiento de alertas con transacciones simuladas.',
+    ),
+    tags: [text('Simulation', 'Simulación'), text('In development', 'En desarrollo')],
+  },
+  {
+    id: 'copilot',
+    category: 'ai',
+    layout: 'row',
+    company: 'Liderman',
+    title: text('Document assistant', 'Asistente documental'),
+    description: text(
+      'I built a document assistant in Copilot Studio.',
+      'Desarrollé un asistente documental en Copilot Studio.',
+    ),
+    detail: text(
+      'I validated it using questions from several departments.',
+      'Lo validé con preguntas de distintas áreas.',
+    ),
+    tags: [text('Copilot Studio', 'Copilot Studio')],
+  },
+  {
+    id: 'engineering',
+    category: 'analytics',
+    layout: 'row',
+    company: 'Shine Solar',
+    title: text('Engineering dashboard', 'Tablero de ingeniería'),
+    description: text(
+      'I built a dashboard for the engineering department.',
+      'Implementé un tablero para el área de Ingeniería.',
+    ),
+    detail: text(
+      'The team could track engineering performance indicators in Power BI.',
+      'El equipo podía consultar sus indicadores de desempeño en Power BI.',
+    ),
+    tags: [text('Power BI', 'Power BI')],
   },
 ]
+
+export const personalProjects = projects.filter((p) => !p.company)
 
 export const sampleArticles = [
   text(
