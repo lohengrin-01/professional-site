@@ -4,7 +4,7 @@ import type { Language } from './content/profile'
 
 type Props = { project: Project; lang: Language }
 
-function Illustration({ project: p, lang }: Props) {
+export function Illustration({ project: p, lang }: Props) {
   const es = lang === 'es'
   if (p.illustration === 'terminal')
     return (
