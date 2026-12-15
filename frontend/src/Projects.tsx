@@ -1,3 +1,4 @@
+import { ProjectCard, ProjectRow } from './ProjectCard'
 import { useState } from 'react'
 import { FolderOpen } from 'lucide-react'
 import { categories, projects, type Category } from './content/projects'
@@ -7,6 +8,7 @@ export default function Projects({ lang }: { lang: Language }) {
   const es = lang === 'es'
   const [filter, setFilter] = useState<Category | 'all'>('all')
   const visible = projects.filter((p) => filter === 'all' || p.category === filter)
+  const rows = visible.filter((p) => p.layout === 'row')
   const filters = ['all', ...Object.keys(categories)] as const
   return (
     <main className="wrap pt-10 pb-16">
@@ -54,14 +56,23 @@ export default function Projects({ lang }: { lang: Language }) {
           ))}
         </div>
       </section>
-      <div className="grid gap-6">
-        {visible.map((p) => (
-          <article key={p.id} className="panel p-6">
-            <h2>{p.title[lang]}</h2>
-            <p>{p.description[lang]}</p>
-          </article>
-        ))}
+      <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
+        {visible
+          .filter((p) => p.layout !== 'row')
+          .map((project) => (
+            <ProjectCard key={project.id} project={project} lang={lang} />
+          ))}
       </div>
+      {rows.length > 0 && (
+        <section className="mt-20">
+          <h2 className="mb-8 text-[2rem]">{es ? 'Otros proyectos' : 'Additional projects'}</h2>
+          <div className="overflow-hidden rounded-lg">
+            {rows.map((project) => (
+              <ProjectRow key={project.id} project={project} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )}
       <section
         id="projects-contact"
         className="mt-24 flex flex-col items-center gap-6 rounded-xl bg-panel px-6 py-16 text-center md:py-24"

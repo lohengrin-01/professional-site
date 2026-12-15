@@ -140,6 +140,11 @@
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+  .group:hover img,
+  .btn:hover {
     transform: none !important;
+    scale: none !important;
+    translate: none !important;
   }
 }

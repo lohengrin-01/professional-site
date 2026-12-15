@@ -17,6 +17,7 @@ export interface Project {
   layout: 'lead' | 'card' | 'wide' | 'row'
   featured?: boolean
   image?: string
+  illustration?: 'audio' | 'solar' | 'terminal'
   company?: string
   title: Localized
   description: Localized
@@ -86,6 +87,7 @@ export const projects: Project[] = [
   },
   {
     id: 'auralis',
+    illustration: 'audio',
     category: 'ai',
     layout: 'card',
     company: 'Liderman',
@@ -102,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     id: 'drawings',
+    illustration: 'solar',
     category: 'automation',
     layout: 'card',
     company: 'Shine Solar',
@@ -118,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     id: 'fraudwatch',
+    illustration: 'terminal',
     category: 'analytics',
     layout: 'wide',
     title: text('FraudWatch', 'FraudWatch'),
