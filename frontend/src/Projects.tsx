@@ -1,12 +1,14 @@
+import CaseStudy from './CaseStudy'
 import { ProjectCard, ProjectRow } from './ProjectCard'
 import { useState } from 'react'
 import { FolderOpen } from 'lucide-react'
 import { categories, projects, type Category } from './content/projects'
 import { profile, type Language } from './content/profile'
 
-export default function Projects({ lang }: { lang: Language }) {
+export default function Projects({ lang, casePath }: { lang: Language; casePath?: string }) {
   const es = lang === 'es'
   const [filter, setFilter] = useState<Category | 'all'>('all')
+  if (casePath) return <CaseStudy key={casePath} lang={lang} path={casePath} />
   const visible = projects.filter((p) => filter === 'all' || p.category === filter)
   const rows = visible.filter((p) => p.layout === 'row')
   const filters = ['all', ...Object.keys(categories)] as const

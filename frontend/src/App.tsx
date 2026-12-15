@@ -6,9 +6,14 @@ import Home from './Home'
 
 const year = new Date().getFullYear()
 
-type PageProps = { lang: Language; page: 'home' | 'cv' | 'projects' }
+type PageProps = { lang: Language; page: 'home' | 'cv' | 'projects'; casePath?: string }
 
-function Header({ lang, page, changeLanguage }: PageProps & { changeLanguage: () => void }) {
+function Header({
+  lang,
+  page,
+  casePath,
+  changeLanguage,
+}: PageProps & { changeLanguage: () => void }) {
   const es = lang === 'es'
   const active = 'rounded bg-black px-3 py-2 text-white'
   return (
@@ -48,7 +53,13 @@ function Header({ lang, page, changeLanguage }: PageProps & { changeLanguage: ()
         </nav>
         <div className="flex items-center gap-3">
           <a
-            href={page === 'home' ? '#contact' : '#' + page + '-contact'}
+            href={
+              casePath
+                ? casePath + '/contact'
+                : page === 'home'
+                  ? '#contact'
+                  : '#' + page + '-contact'
+            }
             className="hidden rounded bg-black px-4 py-2 text-sm text-white sm:block"
           >
             {es ? 'Contacto' : 'Get in touch'}
@@ -67,7 +78,7 @@ function Header({ lang, page, changeLanguage }: PageProps & { changeLanguage: ()
   )
 }
 
-function Footer({ lang, page }: PageProps) {
+function Footer({ lang, page, casePath }: PageProps) {
   return (
     <footer className="mt-16 bg-panel py-16 md:mt-24">
       <div className="wrap flex flex-wrap items-center justify-between gap-8">
@@ -82,7 +93,7 @@ function Footer({ lang, page }: PageProps) {
           <span>
             © {year} {profile.name}
           </span>
-          <a href={'#' + page}>{lang === 'es' ? 'Volver arriba' : 'Back to top'} ↑</a>
+          <a href={casePath ?? '#' + page}>{lang === 'es' ? 'Volver arriba' : 'Back to top'} ↑</a>
         </div>
       </div>
     </footer>
@@ -92,10 +103,11 @@ function Footer({ lang, page }: PageProps) {
 export default function App() {
   const [lang, setLang] = useState<Language>('en')
   const [hash, setHash] = useState(window.location.hash)
+  const casePath = hash.startsWith('#projects/') ? hash.replace(/\/contact$/, '') : undefined
   const page =
     hash === '#cv' || hash === '#cv-contact'
       ? 'cv'
-      : hash === '#projects' || hash === '#projects-contact'
+      : hash === '#projects' || hash === '#projects-contact' || casePath
         ? 'projects'
         : 'home'
   useLayoutEffect(() => {
@@ -104,11 +116,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
   useLayoutEffect(() => {
+    if (casePath) return
     document.title =
       profile.name +
       ' — ' +
       { cv: 'CV', home: 'AI Engineer', projects: lang === 'es' ? 'Proyectos' : 'Projects' }[page]
-  }, [page, lang])
+  }, [page, lang, casePath])
   useLayoutEffect(() => {
     const target = document.getElementById(hash.slice(1))
     if (target) {
@@ -122,16 +135,16 @@ export default function App() {
     setLang(next)
   }
   return (
-    <div id={page}>
-      <Header lang={lang} page={page} changeLanguage={changeLanguage} />
+    <div id={casePath?.slice(1) ?? page}>
+      <Header lang={lang} page={page} casePath={casePath} changeLanguage={changeLanguage} />
       {page === 'projects' ? (
-        <Projects lang={lang} />
+        <Projects lang={lang} casePath={casePath} />
       ) : page === 'cv' ? (
         <Resume lang={lang} />
       ) : (
         <Home lang={lang} />
       )}
-      <Footer lang={lang} page={page} />
+      <Footer lang={lang} page={page} casePath={casePath} />
     </div>
   )
 }

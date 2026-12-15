@@ -82,6 +82,20 @@ function Illustration({ project: p, lang }: Props) {
   )
 }
 
+export function StudyLink({ project: p, lang }: Props) {
+  return (
+    <a
+      className="inline-flex items-center gap-2 self-start text-sm font-semibold text-accent"
+      href={'#projects/' + p.id}
+      aria-label={
+        (lang === 'es' ? 'Ver caso de estudio de ' : 'Read case study for ') + p.title[lang]
+      }
+    >
+      {lang === 'es' ? 'Ver caso de estudio' : 'Read case study'} <span aria-hidden="true">→</span>
+    </a>
+  )
+}
+
 function Details({ project: p, lang }: Props) {
   return (
     <details className="mt-auto rounded bg-panel p-4">
@@ -113,7 +127,9 @@ export function ProjectCard({ project: p, lang }: Props) {
           <span>{p.company ?? (es ? 'Personal' : 'Personal project')}</span>
           <span>{categories[p.category][lang]}</span>
         </div>
-        <h2 className={horizontal ? '' : 'text-[2rem]'}>{p.title[lang]}</h2>
+        <h2 className={horizontal ? '' : 'text-[2rem]'}>
+          <a href={'#projects/' + p.id}>{p.title[lang]}</a>
+        </h2>
         {lead ? (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {[p.description, p.detail].map((field, i) => (
@@ -152,6 +168,7 @@ export function ProjectCard({ project: p, lang }: Props) {
           </dl>
         )}
         {!lead && <Details project={p} lang={lang} />}
+        <StudyLink project={p} lang={lang} />
       </div>
       {horizontal && media}
     </article>
@@ -174,6 +191,9 @@ export function ProjectRow({ project: p, lang }: Props) {
           {p.description[lang]} {p.detail[lang]}
         </p>
       </details>
+      <div className="mt-3">
+        <StudyLink project={p} lang={lang} />
+      </div>
     </article>
   )
 }

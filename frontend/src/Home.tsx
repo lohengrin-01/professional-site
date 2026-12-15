@@ -1,3 +1,4 @@
+import { StudyLink } from './ProjectCard'
 import {
   ArrowDown,
   ArrowUpRight,
@@ -152,7 +153,9 @@ function SelectedWork({ lang }: Props) {
                 className={`flex flex-1 flex-col gap-4 p-6 lg:col-span-5 ${i === 0 ? 'lg:p-10' : ''}`}
               >
                 <p className="label">{categories[p.category][lang]}</p>
-                <h3>{p.title[lang]}</h3>
+                <h3>
+                  <a href={'#projects/' + p.id}>{p.title[lang]}</a>
+                </h3>
                 <p className="text-muted">{p.description[lang]}</p>
                 <ul className="flex flex-wrap gap-2">
                   {p.tags.map((tag) => (
@@ -168,6 +171,7 @@ function SelectedWork({ lang }: Props) {
                   </summary>
                   <p className="mt-3 text-muted">{p.detail[lang]}</p>
                 </details>
+                <StudyLink project={p} lang={lang} />
               </div>
             </article>
           ))}
