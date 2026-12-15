@@ -2,6 +2,14 @@
 
 Estas instrucciones se aplican a todo el repositorio. El sitio presenta a Richard Jahir Paredes Saldaña como **AI Engineer** ante reclutadores internacionales. Mantén un tono técnico y analítico en español e inglés.
 
+## Flujo de trabajo con GitHub y Git
+
+- Para cada solicitud que implique cambios en el repositorio, divide el trabajo en tareas verificables. Consulta los issues existentes y crea un issue de GitHub por tarea si aún no existe. Para un cambio puntual basta con un issue. Describe el objetivo y los criterios de aceptación sin publicar información privada.
+- Implementa y verifica cada tarea. Haz commits locales a medida que completes partes coherentes del trabajo. Incluye solo los archivos correspondientes a la tarea y conserva los cambios ajenos.
+- Vincula cada commit al issue correspondiente. Usa `Refs #N` en avances parciales y `Closes #N` en el commit que completa la tarea. Haz `push` solo cuando Richard lo solicite.
+- Al entregar, indica los enlaces a los issues, los hashes de los commits y las comprobaciones realizadas. Si GitHub no está disponible, continúa con el trabajo local e informa qué quedó pendiente.
+- Las consultas de opinión y las operaciones locales como iniciar o detener el servidor no requieren issues ni commits.
+
 ## Antes de modificar el proyecto
 
 - Consulta [_docs/plan.md](_docs/plan.md) para identificar el alcance, los criterios de aceptación y las decisiones aplazadas.
@@ -12,7 +20,7 @@ Estas instrucciones se aplican a todo el repositorio. El sitio presenta a Richar
 
 - Usa React, TypeScript, Vite y Tailwind CSS. Si la aplicación aún no está inicializada y la tarea requiere crearla, hazlo en `frontend/` sin anidar otro proyecto.
 - Las cuatro vistas son Home, proyectos seleccionados, detalle de caso de estudio y CV. Desde el Home debe ser posible abrir el listado, un caso destacado y el CV. Desde el detalle se debe poder volver al listado.
-- Comparte el encabezado, la navegación, el pie de página y los elementos visuales repetidos. Mantén la composición y el orden de las secciones de cada plantilla.
+- Comparte el encabezado, la navegación, el pie de página y los elementos visuales repetidos. Mantén la composición y el orden de las secciones de cada plantilla con los ajustes acordados. En el Home, el contacto sigue a las áreas de interés. Omite el capítulo 04 de artículos.
 - Distingue los controles de muestra de las funciones aprobadas. Filtros, demos, descarga del CV y agendamiento siguen pendientes. Evita que un control simule una acción exitosa si aún no está implementada.
 
 ## Contenido profesional
