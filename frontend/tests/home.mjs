@@ -9,6 +9,7 @@ try {
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
   const page = await browser.newPage({ reducedMotion: 'reduce', deviceScaleFactor: 0.65 })
   const errors = []
+  page.setDefaultTimeout(5000)
   page.on('pageerror', (error) => errors.push(error))
   await page.goto(server.resolvedUrls.local[0])
   await page.waitForSelector('h1')
@@ -42,8 +43,51 @@ try {
     await summary.press('Enter')
     await page.locator('footer a[href="#home"]').press('Enter')
     await page.waitForURL('**/#home')
+    await page.locator('main a[href="#cv"]').press('Enter')
+    await page.waitForSelector('#cv main')
+    assert.equal(await page.locator('nav [aria-current]').getAttribute('href'), '#cv')
+    assert.equal(
+      await page.locator('h1').textContent(),
+      lang === 'es' ? 'Currículum vitae' : 'Curriculum Vitae',
+    )
+    assert.ok(await page.locator('ol > li').count())
+    for (const width of [320, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+      if (process.env.CAPTURE && [390, 1280].includes(width)) {
+        await page.screenshot({
+          path: 'node_modules/.tmp/cv-' + lang + width + '.png',
+          fullPage: true,
+        })
+      }
+    }
+    await page.evaluate(() => {
+      window.print = () => {
+        window.printRequested = true
+      }
+    })
+    await page.locator('main button').press('Enter')
+    assert.ok(await page.evaluate(() => window.printRequested))
+    const pdf = await page.pdf({ format: 'A4' })
+    assert.ok(pdf.length > 1000)
+    await page.locator('main a[href="#cv-contact"]').press('Enter')
+    await page.waitForURL('**/#cv-contact')
+    await page.locator('footer a[href="#cv"]').press('Enter')
+    await page.waitForURL('**/#cv')
+    await page.locator('nav a[href="#selected-work"]').press('Enter')
+    await page.waitForSelector('#selected-work')
+    await page.goBack()
+    await page.waitForSelector('#cv main')
+    await page.locator('nav a[href="#home"]').press('Enter')
+    await page.waitForSelector('#home main')
     console.log(lang, 'OK')
   }
+  await page.reload()
+  await page.goto(server.resolvedUrls.local[0] + '#cv')
+  await page.reload()
+  await page.waitForSelector('#cv main')
+  await page.locator('header button').click()
+  assert.equal(await page.locator('h1').textContent(), 'Currículum vitae')
   assert.deepEqual(errors, [])
 } finally {
   await browser?.close()

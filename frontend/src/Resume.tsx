@@ -1,7 +1,14 @@
 import { ArrowRight, Printer, Layers, GraduationCap, Award, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { profile, type Language } from './content/profile'
-import { summary, skills, education, certificates, personalProjects } from './content/resume'
+import {
+  summary,
+  skills,
+  education,
+  certificates,
+  personalProjects,
+  languages,
+} from './content/resume'
 import { experiences } from './content/experiences'
 
 type Props = { lang: Language }
@@ -15,16 +22,7 @@ function ResumeHeader({ lang }: Props) {
       String(new Set(experiences.map((job) => job.company)).size),
       es ? 'Empresas' : 'Companies',
     ],
-    [
-      es ? 'Español' : 'Spanish',
-      es ? 'Nativo' : 'Native',
-      es ? 'Lengua materna' : 'First language',
-    ],
-    [
-      es ? 'Inglés' : 'English',
-      es ? 'Avanzado' : 'Advanced',
-      es ? 'Uso profesional' : 'Professional use',
-    ],
+    ...languages.map(({ name, level, context }) => [name[lang], level[lang], context[lang]]),
   ]
   return (
     <section className="mb-16">
@@ -204,7 +202,7 @@ export default function Resume({ lang }: Props) {
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-16 lg:col-span-7">
           <Timeline lang={lang} />
-          <section>
+          <section className="print:break-before-page">
             <h2 className="mb-8 text-[2rem]">
               {lang === 'es' ? 'Proyectos personales' : 'Personal Projects'}
             </h2>

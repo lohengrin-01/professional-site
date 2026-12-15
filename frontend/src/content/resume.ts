@@ -1,5 +1,18 @@
 import { text } from './profile'
 
+export const languages = [
+  {
+    name: text('Spanish', 'Español'),
+    level: text('Native', 'Nativo'),
+    context: text('First language', 'Lengua materna'),
+  },
+  {
+    name: text('English', 'Inglés'),
+    level: text('Advanced', 'Avanzado'),
+    context: text('Professional use', 'Uso profesional'),
+  },
+]
+
 export const summary = text(
   'I build AI assistants and automate workflows. My background in industrial engineering helps me measure how these tools change the way teams work.',
   'Desarrollo asistentes de IA y automatizo procesos. Mi formación en ingeniería industrial me ayuda a medir cómo estas herramientas cambian el trabajo de los equipos.',
