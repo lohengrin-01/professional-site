@@ -1,3 +1,4 @@
+import { studies } from './caseStudies'
 import workflow from '../assets/workflow.jpg'
 import finance from '../assets/finance.jpg'
 import canvas from '../assets/canvas.jpg'
@@ -12,7 +13,7 @@ export const categories = {
 
 export type Category = keyof typeof categories
 export interface Project {
-  id: string
+  id: keyof typeof studies
   category: Category
   layout: 'lead' | 'card' | 'wide' | 'row'
   featured?: boolean
@@ -52,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     id: 'reports',
+    metrics: [{ value: '3', label: text('Managers', 'Responsables') }],
     category: 'ai',
     layout: 'card',
     featured: true,
@@ -104,6 +106,7 @@ export const projects: Project[] = [
   },
   {
     id: 'drawings',
+    metrics: [{ value: '+40%', label: text('Team productivity', 'Productividad del equipo') }],
     illustration: 'solar',
     category: 'automation',
     layout: 'card',
