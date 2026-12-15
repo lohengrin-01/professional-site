@@ -79,10 +79,6 @@ export default function Projects({ lang, casePath }: { lang: Language; casePath?
         id="projects-contact"
         className="mt-24 flex flex-col items-center gap-6 rounded-xl bg-panel px-6 py-16 text-center md:py-24"
       >
-        <span className="label">
-          <i className="dot" />
-          {profile.availability[lang]}
-        </span>
         <h2 className="max-w-2xl">
           {es ? '¿Tienes un proyecto en mente?' : 'Have a project in mind?'}
         </h2>

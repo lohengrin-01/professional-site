@@ -59,7 +59,7 @@ export async function checkStudies(page, base) {
         await page.waitForURL('**/' + paths[1])
         await page.locator('main [rel=prev]').press('Enter')
         await page.waitForURL('**/' + path)
-        await page.locator('header a[href$="/contact"]').press('Enter')
+        await page.locator('header a[href="' + path + '/contact"]').press('Enter')
         await page.waitForURL('**/' + path + '/contact')
         await page.locator('footer a[href="' + path + '"]').press('Enter')
         await page.waitForURL('**/' + path)

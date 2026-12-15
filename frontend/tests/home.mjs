@@ -3,8 +3,28 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
+async function checkAvailability(page, lang, width) {
+  const header = page.locator('header')
+  const badge = header.locator('span[aria-hidden]')
+  const hero = page.locator('#hero-availability')
+  await badge.waitFor({ state: 'hidden' })
+  const height = await header.evaluate((el) => el.offsetHeight)
+  if (width >= 640) assert.ok(height < 90, 'Header should fit in one row at ' + width)
+  const edge = await hero.evaluate((el) => el.getBoundingClientRect().bottom)
+  await page.evaluate((y) => window.scrollTo(0, y), Math.ceil(edge - height) + 2)
+  await badge.waitFor({ state: 'visible' })
+  assert.equal(await header.evaluate((el) => el.offsetHeight), height)
+  if (process.env.CAPTURE && [320, 768, 1280].includes(width)) {
+    await page.screenshot({ path: 'node_modules/.tmp/status-' + lang + width + '.png' })
+  }
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await badge.waitFor({ state: 'hidden' })
+  assert.ok(await hero.isVisible())
+}
+
 async function checkProjects(page, lang) {
   const catalog = page.locator('#projects main')
+  await page.locator('header span[aria-hidden="false"]').waitFor()
   const filters = catalog.getByRole('group').getByRole('button')
   const cards = catalog.locator('article')
   const total = await cards.count()
@@ -64,8 +84,13 @@ try {
   for (const lang of ['en', 'es']) {
     if (lang === 'es') await page.getByRole('button').click()
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
-    for (const width of [320, 390, 768, 1024, 1280]) {
+    const overview = await page.locator('main aside').innerText()
+    assert.match(overview, /Shine Solar/)
+    assert.match(overview, /University of Arizona/)
+    assert.match(overview, lang === 'es' ? /Ingeniería Industrial/ : /Industrial Engineering/)
+    for (const width of [320, 390, 640, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 })
+      await checkAvailability(page, lang, width)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       )
@@ -96,6 +121,7 @@ try {
     await page.waitForURL('**/#home')
     await page.locator('main a[href="#cv"]').press('Enter')
     await page.waitForSelector('#cv main')
+    await page.locator('header span[aria-hidden="false"]').waitFor()
     assert.equal(await page.locator('nav [aria-current]').getAttribute('href'), '#cv')
     assert.equal(
       await page.locator('h1').textContent(),

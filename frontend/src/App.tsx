@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Projects from './Projects'
 import Resume from './Resume'
 import { profile, type Language } from './content/profile'
@@ -7,6 +7,48 @@ import Home from './Home'
 const year = new Date().getFullYear()
 
 type PageProps = { lang: Language; page: 'home' | 'cv' | 'projects'; casePath?: string }
+
+function HeaderAvailability({ lang, page }: PageProps) {
+  const badge = useRef<HTMLSpanElement>(null)
+  const [covered, setCovered] = useState(false)
+
+  useLayoutEffect(() => {
+    const hero = document.getElementById('hero-availability')
+    const header = badge.current?.closest('header')
+    if (page !== 'home' || !hero || !header) return
+
+    // The sticky header covers part of the viewport. Recalculate its edge on resize.
+    let observer: IntersectionObserver
+    function observe(height: number, target: HTMLElement) {
+      observer?.disconnect()
+      setCovered(target.getBoundingClientRect().bottom <= height)
+      observer = new IntersectionObserver(
+        ([entry]) => setCovered(!entry.isIntersecting && entry.boundingClientRect.bottom <= height),
+        { rootMargin: `-${height}px 0px 0px` },
+      )
+      observer.observe(target)
+    }
+    const resize = new ResizeObserver(() => observe(header.offsetHeight, hero))
+    resize.observe(header)
+    return () => {
+      resize.disconnect()
+      observer?.disconnect()
+    }
+  }, [page])
+
+  const visible = page !== 'home' || covered
+  return (
+    <span
+      ref={badge}
+      aria-hidden={!visible}
+      className={`label rounded bg-panel px-1 py-2 sm:px-3 ${visible ? 'opacity-100 transition-opacity duration-200' : 'invisible opacity-0'}`}
+    >
+      <i className="dot" />
+      <span className="hidden xl:inline">{profile.availability[lang]}</span>
+      <span className="xl:hidden">{lang === 'es' ? 'Disponible' : 'Available'}</span>
+    </span>
+  )
+}
 
 function Header({
   lang,
@@ -18,20 +60,17 @@ function Header({
   const active = 'rounded bg-black px-3 py-2 text-white'
   return (
     <header className="sticky top-0 z-10 border-b border-black/5 bg-paper/90 backdrop-blur-md">
-      <div className="wrap flex min-h-20 flex-wrap items-center justify-between gap-3 py-3">
-        <a href="#home" className="font-serif text-xl">
+      <div className="wrap flex min-h-20 flex-wrap items-center justify-between gap-x-2 gap-y-3 py-3">
+        <a href="#home" className="font-serif text-lg sm:text-xl">
           {profile.name}
-          <span className="hidden font-sans text-sm text-muted sm:inline">
+          <span className="hidden font-sans text-sm text-muted lg:inline">
             {' '}
             — {es ? 'Portafolio' : 'Portfolio'}
           </span>
         </a>
-        <span className="label hidden rounded bg-panel px-3 py-2 xl:block">
-          <i className="dot" />
-          {profile.availability[lang]}
-        </span>
+        <HeaderAvailability key={page} lang={lang} page={page} />
         <nav
-          className="order-last flex items-center gap-4 text-sm sm:order-none"
+          className="order-last flex w-full items-center gap-4 text-sm sm:order-none sm:w-auto sm:max-md:gap-2"
           aria-label={es ? 'Principal' : 'Main'}
         >
           {(['home', 'projects', 'cv'] as const).map((key) => (
@@ -60,7 +99,7 @@ function Header({
                   ? '#contact'
                   : '#' + page + '-contact'
             }
-            className="hidden rounded bg-black px-4 py-2 text-sm text-white sm:block"
+            className="hidden rounded bg-black px-4 py-2 text-sm text-white md:block"
           >
             {es ? 'Contacto' : 'Get in touch'}
           </a>

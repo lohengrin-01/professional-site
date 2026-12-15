@@ -46,7 +46,7 @@ function Hero({ lang }: Props) {
     <>
       <section className="wrap grid grid-cols-4 gap-6 pt-10 pb-16 md:grid-cols-8 lg:grid-cols-12 lg:gap-10 lg:pb-24">
         <div className="col-span-full flex flex-col items-start gap-6 lg:col-span-8">
-          <p className="label rounded-full bg-[#e8e8ea] px-4 py-2">
+          <p id="hero-availability" className="label rounded-full bg-[#e8e8ea] px-4 py-2">
             <i className="dot" />
             {profile.availability[lang]}
           </p>
@@ -218,10 +218,6 @@ export default function Home({ lang }: Props) {
       <section className="wrap mt-16 lg:mt-24" id="contact">
         <div className="flex flex-wrap items-center justify-between gap-8 rounded-lg bg-ink p-8 text-white shadow-lg md:p-16">
           <div className="max-w-xl">
-            <p className="label mb-5 text-white">
-              <i className="dot" />
-              {profile.availability[lang]}
-            </p>
             <h2>
               {es
                 ? 'Hablemos de tu próximo proyecto de IA.'
