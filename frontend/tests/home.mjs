@@ -1,3 +1,4 @@
+import { checkStudies } from './case-studies.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -140,6 +141,7 @@ try {
   await page.waitForSelector('#cv main')
   await page.locator('header button').click()
   assert.equal(await page.locator('h1').textContent(), 'Currículum vitae')
+  await checkStudies(page, server.resolvedUrls.local[0])
   assert.deepEqual(errors, [])
 } finally {
   await browser?.close()
