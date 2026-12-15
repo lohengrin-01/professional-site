@@ -2,6 +2,52 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
+async function checkProjects(page, lang) {
+  const catalog = page.locator('#projects main')
+  const filters = catalog.getByRole('group').getByRole('button')
+  const cards = catalog.locator('article')
+  const total = await cards.count()
+  assert.ok(total > 0)
+  assert.equal(await page.locator('nav [aria-current]').getAttribute('href'), '#projects')
+  for (const width of [320, 390, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    if (process.env.CAPTURE && [390, 1280].includes(width)) {
+      await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())))
+      await page.screenshot({
+        path: 'node_modules/.tmp/projects-' + lang + width + '.png',
+        fullPage: true,
+      })
+    }
+  }
+  let sum = 0
+  for (const button of (await filters.all()).slice(1)) {
+    await button.press('Enter')
+    assert.equal(await button.getAttribute('aria-pressed'), 'true')
+    const count = await cards.count()
+    assert.ok(count > 0 && count < total)
+    assert.ok((await catalog.getByRole('status').innerText()).includes(count + ' / ' + total))
+    sum += count
+  }
+  assert.equal(sum, total)
+  await page.locator('header button').click()
+  assert.equal(await filters.last().getAttribute('aria-pressed'), 'true')
+  await page.locator('header button').click()
+  await filters.first().press('Space')
+  assert.equal(await cards.count(), total)
+  for (const summary of await catalog.locator('summary').all()) {
+    await summary.press('Enter')
+    assert.equal(await catalog.locator('details[open]').count(), 1)
+    await summary.press('Enter')
+  }
+  await page.locator('header a[href="#projects-contact"]').press('Enter')
+  await page.waitForURL('**/#projects-contact')
+  await page.locator('footer a[href="#projects"]').press('Enter')
+  await page.waitForURL('**/#projects')
+  await catalog.locator('a[href="#cv"]').press('Enter')
+  await page.waitForSelector('#cv main')
+}
+
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
 await server.listen()
 let browser
@@ -33,6 +79,7 @@ try {
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
     await page.waitForSelector('#projects main')
+    await checkProjects(page, lang)
     await page.locator('nav a[href="#home"]').press('Enter')
     await page.locator('main a[href="#selected-work"]').press('Enter')
     await page.waitForURL('**/#selected-work')
@@ -85,7 +132,9 @@ try {
     await page.waitForSelector('#home main')
     console.log(lang, 'OK')
   }
+  await page.goto(server.resolvedUrls.local[0] + '#projects')
   await page.reload()
+  await page.waitForSelector('#projects article')
   await page.goto(server.resolvedUrls.local[0] + '#cv')
   await page.reload()
   await page.waitForSelector('#cv main')
