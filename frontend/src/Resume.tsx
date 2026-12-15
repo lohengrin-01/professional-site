@@ -1,5 +1,15 @@
 import { personalProjects, projects } from './content/projects'
-import { ArrowRight, Printer, Layers, GraduationCap, Award, type LucideIcon } from 'lucide-react'
+import {
+  ArrowRight,
+  Download,
+  Printer,
+  Layers,
+  GraduationCap,
+  Award,
+  type LucideIcon,
+} from 'lucide-react'
+import enDocument from './generated/en.pdf?url'
+import esDocument from './generated/es.pdf?url'
 import type { ReactNode } from 'react'
 import { profile, type Language } from './content/profile'
 import { summary, skills, education, certificates, languages } from './content/resume'
@@ -33,7 +43,15 @@ function ResumeHeader({ lang }: Props) {
           </ul>
         </div>
         <div className="flex flex-wrap gap-2 text-sm lg:col-span-5 print:hidden">
-          <button className="btn bg-black text-white" onClick={() => window.print()}>
+          <a
+            className="btn bg-black text-white"
+            href={es ? esDocument : enDocument}
+            download={`Richard-Paredes-AI-Engineer-${lang.toUpperCase()}.pdf`}
+          >
+            <Download size={16} />
+            {es ? 'Descargar CV · PDF' : 'Download résumé · PDF'}
+          </a>
+          <button className="btn bg-panel" onClick={() => window.print()}>
             <Printer size={16} />
             {es ? 'Imprimir' : 'Print'}
           </button>

@@ -1,6 +1,6 @@
 # Portafolio de Richard Paredes
 
-Ejecuta `npm test` con Chrome instalado para comprobar ambos idiomas, los anchos de pantalla y la navegación interna. Para usar Edge define `BROWSER_CHANNEL=msedge`.
+La generación del CV y las pruebas usan Chrome. Para usar Edge define `BROWSER_CHANNEL=msedge`. Ejecuta `npm test` para comprobar ambos idiomas, los anchos de pantalla, las descargas y la navegación interna.
 
 Desde `frontend/`, instala las dependencias con `npm ci` e inicia Vite con `npm run dev`. Usa `npm run lint` para revisar el código y `npm run build` para comprobar los tipos y compilar.
 
@@ -8,7 +8,13 @@ El Home usa `src/content/profile.ts` y `src/content/projects.ts`. Después de la
 
 La ruta `/#projects` abre el catálogo de `src/content/projects.ts`. Cada registro tiene un identificador estable, textos en ambos idiomas y una categoría para los filtros. El campo `layout` elige la presentación destacada (`lead`), tarjeta (`card`), bloque ancho (`wide`) o fila secundaria (`row`). Usa `featured: true` para mostrarlo en Inicio. Los proyectos sin `company` aparecen también como proyectos personales en el CV. Las imágenes de Stitch son ilustrativas.
 
-La ruta `/#cv` abre el currículum. Edita la trayectoria en `src/content/experiences.ts` en orden de aparición, con fechas `AAAA-MM` y `end: null` para puestos actuales. El resumen, las competencias, la formación y las certificaciones están en `src/content/resume.ts`. La opción de impresión permite guardar como PDF el CV en el idioma visible.
+La ruta `/#cv` abre el currículum. Edita la trayectoria en `src/content/experiences.ts` en orden de aparición, con fechas `AAAA-MM` y `end: null` para puestos actuales. El resumen, las competencias, la formación y las certificaciones están en `src/content/resume.ts`. La impresión reproduce la vista web. El botón de descarga entrega un CV independiente de una página A4 en el idioma visible.
+
+### Generación de los PDF
+
+`npm run cv` genera los dos documentos en `src/generated/` y comprueba que cada uno ocupe una página. También se ejecuta antes de `dev`, `build` y `test`. Si editas el contenido con Vite activo, ejecuta `npm run cv` para refrescar las descargas. La plantilla está en `scripts/ResumeDocument.tsx`.
+
+El correo es público. Para incluir el teléfono y la ciudad únicamente en los PDF, configura `CV_PHONE`, `CV_CITY`, `CV_COUNTRY_ES` y `CV_COUNTRY_EN` en `frontend/.env.local` o en el entorno de compilación. Sin esas variables se omiten los datos correspondientes. No uses el prefijo `VITE_`. Los PDF y el archivo local se excluyen de Git. Al publicar el sitio, cualquier persona con el enlace podrá acceder al PDF.
 
 ## Casos de estudio
 

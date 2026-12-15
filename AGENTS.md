@@ -21,7 +21,8 @@ Estas instrucciones se aplican a todo el repositorio. El sitio presenta a Richar
 - Usa React, TypeScript, Vite y Tailwind CSS. Si la aplicación aún no está inicializada y la tarea requiere crearla, hazlo en `frontend/` sin anidar otro proyecto.
 - Las cuatro vistas son Home, proyectos seleccionados, detalle de caso de estudio y CV. Desde el Home debe ser posible abrir el listado, un caso destacado y el CV. Desde el detalle se debe poder volver al listado.
 - Comparte el encabezado, la navegación, el pie de página y los elementos visuales repetidos. Mantén la composición y el orden de las secciones de cada plantilla con los ajustes acordados. En el Home, el contacto sigue a las áreas de interés. Omite el capítulo 04 de artículos.
-- Distingue los controles de muestra de las funciones aprobadas. Filtros, demos, descarga del CV y agendamiento siguen pendientes. Evita que un control simule una acción exitosa si aún no está implementada.
+- Los filtros y la descarga del CV están implementados. Las demos y el agendamiento siguen pendientes. Evita que un control simule una acción exitosa si aún no está implementada.
+- El correo profesional es público. Mantén el teléfono y la ciudad únicamente en los PDF generados mediante la configuración local documentada en [frontend/README.md](frontend/README.md). No incluyas los PDF ni esa configuración en Git.
 
 ## Contenido profesional
 

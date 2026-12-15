@@ -142,6 +142,15 @@ try {
         })
       }
     }
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('main a[download]').press('Enter'),
+    ])
+    assert.equal(
+      download.suggestedFilename(),
+      `Richard-Paredes-AI-Engineer-${lang.toUpperCase()}.pdf`,
+    )
+    assert.equal(await download.failure(), null)
     await page.evaluate(() => {
       window.print = () => {
         window.printRequested = true

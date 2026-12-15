@@ -29,7 +29,7 @@ Usaremos el [sistema de diseño Atelier Minimal](DESIGN.md) y las referencias vi
 | Caso de estudio | Mostrar el detalle de un proyecto y ofrecer una ruta de regreso al listado. | [Plantilla de caso de estudio](../stitch_professional_portfolio_website/stitch_professional_portfolio_website/case_study_kite_spatial_analytics_platform/screen.png) |
 | CV | Presentar la trayectoria, las competencias y la formación profesional. | [Plantilla de CV](../stitch_professional_portfolio_website/stitch_professional_portfolio_website/cv_resume_experience_background/screen.png) |
 
-Los nombres, empresas, testimonios y métricas de ejemplo de Stitch son material de maquetación. No deben atribuirse a Richard. La presencia de un control en una plantilla implica reproducir su aspecto en esta fase. Funciones como filtrar proyectos, ejecutar demos, descargar el CV o agendar una llamada quedan pendientes de definición.
+Los nombres, empresas, testimonios y métricas de ejemplo de Stitch son material de maquetación. No deben atribuirse a Richard. Los filtros y la descarga del CV están disponibles. Ejecutar demos y agendar llamadas sigue pendiente de definición.
 
 ## Decisiones de diseño y tecnología
 
@@ -76,6 +76,6 @@ Para actualizar el sitio, se editará el archivo correspondiente, se revisará e
 | --- | --- |
 | Home y perfil personal | Fotografía, biografía, indicadores, empresas y ajustes a las secciones iniciales. El blog y los artículos quedan fuera del Home en esta etapa. |
 | Proyectos y casos de estudio | Selección, categorías, filtros, profundidad de los casos, confidencialidad, demos e integración con GitHub. |
-| CV y contacto | Contenido definitivo, versiones y descarga del CV, credenciales, canales de contacto, disponibilidad y datos públicos. |
+| CV y contacto | Verificación de credenciales y futuros ajustes de contenido. El correo aparece en la web. El teléfono y la ciudad se reservan para los PDF descargables de una página en español e inglés. |
 | Idiomas y contenido | Idioma inicial, mecanismo de selección, traducciones definitivas y formato de los textos extensos de los casos de estudio. |
 | Publicación y seguimiento | Dominio, alojamiento, despliegue, costos, SEO, analítica y fecha de lanzamiento. |

@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "cv": "node scripts/generate-cv.mjs",
+    "predev": "npm run cv",
+    "prebuild": "npm run cv",
+    "pretest": "npm run cv",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "node tests/home.mjs",
