@@ -3,6 +3,8 @@
 @import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 
+@source './';
+
 @theme {
   --color-paper: #f9f9fb;
   --color-panel: #f3f3f5;
