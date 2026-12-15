@@ -77,8 +77,8 @@ function Hero({ lang }: Props) {
             <a href="#selected-work" className="btn bg-black text-white">
               {es ? 'Ver proyectos' : 'Explore Selected Work'} <ArrowDown size={18} />
             </a>
-            <a href={profile.linkedin} className="btn bg-[#e8e8ea]">
-              {es ? 'Perfil en LinkedIn' : 'LinkedIn Profile'} <ArrowUpRight size={16} />
+            <a href="#cv" className="btn bg-[#e8e8ea]">
+              {es ? 'Ver CV' : 'Read Resume'} <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
