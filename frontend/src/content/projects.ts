@@ -173,18 +173,3 @@ export const projects: Project[] = [
 ]
 
 export const personalProjects = projects.filter((p) => !p.company)
-
-export const sampleArticles = [
-  text(
-    'How to spot data leakage before training a model',
-    'Cómo detectar fugas de datos antes de entrenar un modelo',
-  ),
-  text(
-    'What a confusion matrix tells us about classification errors',
-    'Qué nos dice una matriz de confusión sobre los errores de clasificación',
-  ),
-  text(
-    'Monitoring predictions when the data changes',
-    'Cómo supervisar predicciones cuando cambian los datos',
-  ),
-]

@@ -74,7 +74,7 @@ Para actualizar el sitio, se editará el archivo correspondiente, se revisará e
 
 | Tema | Pendiente |
 | --- | --- |
-| Home y perfil personal | Fotografía, biografía, indicadores, empresas, publicaciones y ajustes a las secciones iniciales. |
+| Home y perfil personal | Fotografía, biografía, indicadores, empresas y ajustes a las secciones iniciales. El blog y los artículos quedan fuera del Home en esta etapa. |
 | Proyectos y casos de estudio | Selección, categorías, filtros, profundidad de los casos, confidencialidad, demos e integración con GitHub. |
 | CV y contacto | Contenido definitivo, versiones y descarga del CV, credenciales, canales de contacto, disponibilidad y datos públicos. |
 | Idiomas y contenido | Idioma inicial, mecanismo de selección, traducciones definitivas y formato de los textos extensos de los casos de estudio. |

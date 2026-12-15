@@ -4,7 +4,7 @@ Ejecuta `npm test` con Chrome instalado para comprobar ambos idiomas, los anchos
 
 Desde `frontend/`, instala las dependencias con `npm ci` e inicia Vite con `npm run dev`. Usa `npm run lint` para revisar el código y `npm run build` para comprobar los tipos y compilar.
 
-El Home usa `src/content/profile.ts` y `src/content/projects.ts`. Sustituye los títulos de artículos de ejemplo antes de publicar.
+El Home usa `src/content/profile.ts` y `src/content/projects.ts`. Después de las áreas de interés se muestra el contacto.
 
 La ruta `/#projects` abre el catálogo de `src/content/projects.ts`. Cada registro tiene un identificador estable, textos en ambos idiomas y una categoría para los filtros. El campo `layout` elige la presentación destacada (`lead`), tarjeta (`card`), bloque ancho (`wide`) o fila secundaria (`row`). Usa `featured: true` para mostrarlo en Inicio. Los proyectos sin `company` aparecen también como proyectos personales en el CV. Las imágenes de Stitch son ilustrativas.
 

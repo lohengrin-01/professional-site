@@ -8,7 +8,7 @@ import {
   Plus,
 } from 'lucide-react'
 import { disciplines, profile, type Language } from './content/profile'
-import { projects, sampleArticles, categories } from './content/projects'
+import { projects, categories } from './content/projects'
 
 type Props = { lang: Language }
 
@@ -232,25 +232,7 @@ export default function Home({ lang }: Props) {
       <Hero lang={lang} />
       <SelectedWork lang={lang} />
       <Disciplines lang={lang} />
-      <section className="wrap section">
-        <Heading
-          lang={lang}
-          index="04"
-          title={es ? 'Notas y artículos' : 'Thoughts & Writing'}
-          note={es ? 'Títulos de ejemplo · Sin publicar' : 'Sample titles · Unpublished'}
-        />
-        <ul className="space-y-4">
-          {sampleArticles.map((a, i) => (
-            <li key={a.en} className="panel grid items-center gap-4 p-6 md:grid-cols-4 md:p-10">
-              <span className="label">
-                {es ? 'Ejemplo' : 'Sample'} // 0{i + 1}
-              </span>
-              <span className="text-xl font-medium md:col-span-3">{a[lang]}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="wrap" id="contact">
+      <section className="wrap mt-16 lg:mt-24" id="contact">
         <div className="flex flex-wrap items-center justify-between gap-8 rounded-lg bg-ink p-8 text-white shadow-lg md:p-16">
           <div className="max-w-xl">
             <p className="label mb-5 text-white">
