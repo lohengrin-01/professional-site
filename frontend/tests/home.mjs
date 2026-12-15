@@ -101,7 +101,11 @@ try {
           fullPage: true,
         })
     }
-    await page.locator('nav a').first().focus()
+    await page.locator('header nav a[href="#home"]').focus()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#cv main')
+    await page.locator('header nav a[href="#cv"]').focus()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
     await page.waitForSelector('#projects main')

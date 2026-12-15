@@ -73,7 +73,7 @@ function Header({
           className="order-last flex w-full items-center gap-4 text-sm sm:order-none sm:w-auto sm:max-md:gap-2"
           aria-label={es ? 'Principal' : 'Main'}
         >
-          {(['home', 'projects', 'cv'] as const).map((key) => (
+          {(['home', 'cv', 'projects'] as const).map((key) => (
             <a
               key={key}
               href={'#' + key}
