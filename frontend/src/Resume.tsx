@@ -1,4 +1,4 @@
-import { personalProjects } from './content/projects'
+import { personalProjects, projects } from './content/projects'
 import { ArrowRight, Printer, Layers, GraduationCap, Award, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { profile, type Language } from './content/profile'
@@ -9,44 +9,39 @@ type Props = { lang: Language }
 
 function ResumeHeader({ lang }: Props) {
   const es = lang === 'es'
-  const facts = [
-    [es ? 'Perfil' : 'Profile', 'AI Engineer', es ? 'IA generativa' : 'Generative AI'],
-    [
-      es ? 'Experiencia' : 'Experience',
-      String(new Set(experiences.map((job) => job.company)).size),
-      es ? 'Empresas' : 'Companies',
-    ],
-    ...languages.map(({ name, level, context }) => [name[lang], level[lang], context[lang]]),
-  ]
   return (
-    <section className="mb-16">
-      <p className="label mb-4 w-fit rounded bg-black/5 px-3 py-1">{profile.fullName}</p>
-      <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
+    <section className="mb-10 border-b border-black/10 pb-8">
+      <p className="label mb-3">{es ? 'Currículum vitae' : 'Curriculum Vitae'}</p>
+      <h1 className="mb-3 text-4xl md:text-5xl">{profile.fullName}</h1>
+      <p className="text-xl font-semibold">AI Engineer</p>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-accent">
+        <a className="break-all" href={'mailto:' + profile.email}>
+          {profile.email}
+        </a>
+        <a href={profile.linkedin}>LinkedIn ↗</a>
+        <a href={profile.github}>GitHub ↗</a>
+      </div>
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h1 className="mb-4 text-4xl md:text-5xl">
-            {es ? 'Currículum vitae' : 'Curriculum Vitae'}
-          </h1>
           <p className="text-lg leading-relaxed text-muted">{summary[lang]}</p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+            {languages.map((l) => (
+              <li key={l.name.en}>
+                {l.name[lang]} · {l.level[lang]}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="flex flex-wrap gap-2 text-sm lg:col-span-5 print:hidden">
           <button className="btn bg-black text-white" onClick={() => window.print()}>
             <Printer size={16} />
-            {es ? 'Imprimir o guardar PDF' : 'Print or save PDF'}
+            {es ? 'Imprimir' : 'Print'}
           </button>
           <a className="btn bg-panel" href="#cv-contact">
             {es ? 'Contacto' : 'Get in touch'} <ArrowRight size={16} />
           </a>
         </div>
       </div>
-      <dl className="mt-10 grid grid-cols-2 gap-6 rounded-lg bg-panel p-6 md:grid-cols-4">
-        {facts.map(([label, value, detail]) => (
-          <div key={label}>
-            <dt className="label">{label}</dt>
-            <dd className="mt-2 text-xl font-medium">{value}</dd>
-            <dd className="mt-1 text-sm text-muted">{detail}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }
@@ -101,16 +96,26 @@ function Timeline({ lang }: Props) {
               <p className="label mb-2">
                 {es ? 'Aportes y resultados' : 'Key contributions & results'}
               </p>
-              <ul className="space-y-2 text-[15px] text-muted">
-                {job.highlights.map((point) => (
-                  <li key={point.en} className="flex gap-2">
-                    <ArrowRight className="mt-1 shrink-0 text-accent" size={14} />
-                    {point[lang]}
-                  </li>
-                ))}
+              <ul className="divide-y divide-black/10 text-[15px] text-muted">
+                {job.highlights.map((point) => {
+                  const project = projects.find((p) => p.id === point.project)
+                  return (
+                    <li key={point.description.en} className="space-y-3 py-4 last:pb-0">
+                      {project && (
+                        <a
+                          className="inline-flex items-center gap-2 font-semibold text-accent print:hidden"
+                          href={'#projects/' + project.id}
+                        >
+                          {project.title[lang]} <ArrowRight size={14} />
+                        </a>
+                      )}
+                      <p>{point.description[lang]}</p>
+                      <Tags items={point.tools} />
+                    </li>
+                  )
+                })}
               </ul>
             </div>
-            <Tags items={job.tools} />
           </li>
         ))}
       </ol>
@@ -182,6 +187,9 @@ function Contact({ lang }: Props) {
         {lang === 'es' ? 'Contacto' : 'Direct inquiries'}
       </h2>
       <p className="my-4 text-muted">{profile.work[lang]}.</p>
+      <a href={'mailto:' + profile.email} className="mb-4 block break-all text-accent print:hidden">
+        {profile.email}
+      </a>
       <a className="btn w-full bg-black text-white" href={profile.linkedin}>
         LinkedIn <ArrowRight size={16} />
       </a>
@@ -191,7 +199,7 @@ function Contact({ lang }: Props) {
 
 export default function Resume({ lang }: Props) {
   return (
-    <main className="wrap py-16">
+    <main className="wrap py-10">
       <ResumeHeader lang={lang} />
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-16 lg:col-span-7">
@@ -203,7 +211,11 @@ export default function Resume({ lang }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               {personalProjects.map((project) => (
                 <article key={project.id} className="rounded-lg bg-panel p-6">
-                  <h3 className="mb-3 font-sans text-lg font-semibold">{project.title[lang]}</h3>
+                  <h3 className="mb-3 font-sans text-lg font-semibold">
+                    <a className="text-accent" href={'#projects/' + project.id}>
+                      {project.title[lang]} ↗
+                    </a>
+                  </h3>
                   <p className="text-sm leading-relaxed text-muted">{project.description[lang]}</p>
                 </article>
               ))}

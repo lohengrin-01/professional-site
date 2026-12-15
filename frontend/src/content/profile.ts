@@ -5,6 +5,8 @@ export const text = (en: string, es: string): Localized => ({ en, es })
 export const profile = {
   name: 'Richard Paredes',
   fullName: 'Richard Jahir Paredes Saldaña',
+  email: 'richard.paredes.ds@gmail.com',
+  github: 'https://github.com/lohengrin-01',
   linkedin: 'https://www.linkedin.com/in/richparedes',
   headline: text(
     'AI Engineer focused on machine learning, data science and the systems that bring models into production.',
@@ -21,10 +23,11 @@ export const profile = {
   ),
   international: {
     title: text('US engineering teams', 'Equipos de EE. UU.'),
-    description: (company: string) => text(
-      `At ${company}, I worked remotely with US engineers and coordinated design requirements in English.`,
-      `En ${company} trabajé a distancia con ingenieros de EE. UU. y coordiné requisitos de diseño en inglés.`,
-    ),
+    description: (company: string) =>
+      text(
+        `At ${company}, I worked remotely with US engineers and coordinated design requirements in English.`,
+        `En ${company} trabajé a distancia con ingenieros de EE. UU. y coordiné requisitos de diseño en inglés.`,
+      ),
   },
   roles: ['AI Engineer', 'Machine Learning Engineer', 'Data Scientist', 'AI Data Engineer'],
 }

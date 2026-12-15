@@ -14,8 +14,8 @@ export const languages = [
 ]
 
 export const summary = text(
-  'I build AI assistants and automate workflows. My background in industrial engineering helps me measure how these tools change the way teams work.',
-  'Desarrollo asistentes de IA y automatizo procesos. Mi formación en ingeniería industrial me ayuda a medir cómo estas herramientas cambian el trabajo de los equipos.',
+  'I build AI agents and automate business processes. At Liderman, I worked with managers to define requirements, built prototypes and tested them with users. I hold a master’s degree in Industrial Engineering from the University of Arizona.',
+  'Desarrollo agentes de IA y automatizo procesos de negocio. En Liderman definí requisitos con las gerencias, desarrollé prototipos y los probé con usuarios. Soy ingeniero industrial con maestría por University of Arizona.',
 )
 
 export const skills = [
@@ -40,6 +40,11 @@ export const skills = [
     ],
   },
   {
+    id: 'product',
+    title: text('Product & business', 'Producto y negocio'),
+    items: ['PRD', 'BPMN', 'ROI', 'KPIs'],
+  },
+  {
     id: 'dev',
     title: text('Development & databases', 'Desarrollo y bases de datos'),
     items: ['FastAPI', 'Flask', 'Django', 'PostgreSQL', 'Redis', 'MongoDB', 'TypeScript', 'Vue'],
@@ -47,7 +52,7 @@ export const skills = [
   {
     id: 'cloud',
     title: text('Cloud & integrations', 'Nube e integraciones'),
-    items: ['AWS', 'Docker', 'Git', 'Meta API', 'Google Cloud'],
+    items: ['AWS', 'Docker', 'Git', 'Meta API', 'Google Cloud', 'CI/CD'],
   },
 ]
 

@@ -123,10 +123,14 @@ try {
     await page.waitForSelector('#cv main')
     await page.locator('header span[aria-hidden="false"]').waitFor()
     assert.equal(await page.locator('nav [aria-current]').getAttribute('href'), '#cv')
-    assert.equal(
-      await page.locator('h1').textContent(),
-      lang === 'es' ? 'Currículum vitae' : 'Curriculum Vitae',
-    )
+    assert.equal(await page.locator('h1').textContent(), 'Richard Jahir Paredes Saldaña')
+    assert.equal(await page.locator('main article a').count(), 2)
+    assert.ok(await page.locator('main a[href="mailto:richard.paredes.ds@gmail.com"]').count())
+    await page.locator('main a[href="#projects/reports"]').press('Enter')
+    await page.waitForSelector('main ol li svg')
+    await page.waitForURL('**/#projects/reports')
+    await page.goBack()
+    await page.waitForSelector('#cv main')
     assert.ok(await page.locator('ol > li').count())
     for (const width of [320, 390, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 })
@@ -166,7 +170,7 @@ try {
   await page.reload()
   await page.waitForSelector('#cv main')
   await page.locator('header button').click()
-  assert.equal(await page.locator('h1').textContent(), 'Currículum vitae')
+  assert.match(await page.locator('#cv main').innerText(), /Currículum vitae/i)
   await checkStudies(page, server.resolvedUrls.local[0])
   assert.deepEqual(errors, [])
 } finally {

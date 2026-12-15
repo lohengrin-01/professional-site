@@ -15,6 +15,7 @@ export interface Study {
 
 export const studies = {
   events: {
+    tools: ['Python', 'Django', 'Power BI'],
     problem: text(
       'Each event had to be recorded before the team could use the data. Manual cleanup took time every week.',
       'Antes de usar los datos, el equipo debía registrar cada evento y dedicar tiempo a depurar la información cada semana.',
@@ -67,7 +68,7 @@ export const studies = {
       'The reporting period changes the scope of the answer. A lookup for a single event needs a different level of detail.',
       'El período define el alcance del informe. Una consulta sobre un solo evento requiere otro nivel de detalle.',
     ),
-    tools: ['WhatsApp'],
+    tools: ['n8n', 'OpenAI API', 'Google Sheets', 'Google Drive', 'Meta API'],
   },
   predictive: {
     problem: text(
@@ -226,7 +227,7 @@ export const studies = {
       'A next step would be to group questions by department and compare which topics need better coverage.',
       'Un siguiente paso sería agrupar las preguntas por área y comparar qué temas necesitan mayor cobertura.',
     ),
-    tools: ['Copilot Studio'],
+    tools: ['Copilot Studio', 'Teams', 'HTML'],
   },
   engineering: {
     problem: text(
@@ -254,6 +255,6 @@ export const studies = {
       'To assess the dashboard’s impact, a useful next measure would be the time needed to answer a recurring question.',
       'Para evaluar el impacto del tablero, una siguiente medición útil sería el tiempo necesario para resolver una consulta recurrente.',
     ),
-    tools: ['Power BI'],
+    tools: ['Power BI', 'DAX'],
   },
 } satisfies Record<string, Study>
