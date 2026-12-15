@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --color-paper: #f9f9fb;
+  --color-panel: #f3f3f5;
+  --color-ink: #1a1c1d;
+  --color-muted: #45474a;
+  --color-accent: #43526e;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth scroll-pt-32 sm:scroll-pt-20;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+  }
+  h1 {
+    font-size: clamp(2.65rem, 5.6vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    @apply text-3xl leading-[1.14] tracking-tight lg:text-[2rem];
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  a:hover {
+    @apply underline underline-offset-4;
+  }
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10 lg:px-16;
+  }
+  .section {
+    @apply py-16 lg:py-24;
+  }
+  .panel {
+    @apply rounded-lg border border-black/5 bg-white shadow-xs;
+  }
+  .label {
+    @apply font-mono text-[11px] font-medium tracking-[.06em] text-muted uppercase;
+  }
+  .dot {
+    @apply mr-2 inline-block size-2 rounded-full bg-emerald-500;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 font-medium shadow-sm transition hover:-translate-y-px hover:no-underline hover:shadow-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

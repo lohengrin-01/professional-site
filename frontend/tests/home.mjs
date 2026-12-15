@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
+await server.listen()
+let browser
+try {
+  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
+  const page = await browser.newPage({ reducedMotion: 'reduce', deviceScaleFactor: 0.65 })
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error))
+  await page.goto(server.resolvedUrls.local[0])
+  await page.waitForSelector('h1')
+  await page.evaluate(() => document.fonts.ready)
+  for (const lang of ['en', 'es']) {
+    if (lang === 'es') await page.getByRole('button').click()
+    assert.equal(await page.locator('html').getAttribute('lang'), lang)
+    for (const width of [320, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      )
+      assert.equal(overflow, 0, lang + ' ' + width)
+      if (process.env.CAPTURE && [390, 1280].includes(width))
+        await page.screenshot({
+          path: 'node_modules/.tmp/' + lang + width + '.png',
+          fullPage: true,
+        })
+    }
+    await page.locator('nav a').first().focus()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/#selected-work')
+    for (const img of await page.locator('article img').all()) {
+      await img.scrollIntoViewIfNeeded()
+      await img.evaluate((el) => el.decode())
+    }
+    const summary = page.locator('summary').first()
+    await summary.press('Enter')
+    assert.equal(await page.locator('details[open]').count(), 1)
+    await summary.press('Enter')
+    await page.locator('footer a[href="#home"]').press('Enter')
+    await page.waitForURL('**/#home')
+    console.log(lang, 'OK')
+  }
+  assert.deepEqual(errors, [])
+} finally {
+  await browser?.close()
+  await server.close()
+}
