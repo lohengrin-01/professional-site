@@ -1,13 +1,14 @@
 import { useLayoutEffect, useState } from 'react'
+import Projects from './Projects'
 import Resume from './Resume'
 import { profile, type Language } from './content/profile'
 import Home from './Home'
 
 const year = new Date().getFullYear()
 
-type PageProps = { lang: Language; cv: boolean }
+type PageProps = { lang: Language; page: 'home' | 'cv' | 'projects' }
 
-function Header({ lang, cv, changeLanguage }: PageProps & { changeLanguage: () => void }) {
+function Header({ lang, page, changeLanguage }: PageProps & { changeLanguage: () => void }) {
   const es = lang === 'es'
   const active = 'rounded bg-black px-3 py-2 text-white'
   return (
@@ -28,17 +29,26 @@ function Header({ lang, cv, changeLanguage }: PageProps & { changeLanguage: () =
           className="order-last flex items-center gap-4 text-sm sm:order-none"
           aria-label={es ? 'Principal' : 'Main'}
         >
-          <a className={!cv ? active : ''} aria-current={!cv ? 'page' : undefined} href="#home">
-            {es ? 'Inicio' : 'Home'}
-          </a>
-          <a href="#selected-work">{es ? 'Proyectos' : 'Projects'}</a>
-          <a href="#cv" className={cv ? active : ''} aria-current={cv ? 'page' : undefined}>
-            {es ? 'CV' : 'CV / Resume'}
-          </a>
+          {(['home', 'projects', 'cv'] as const).map((key) => (
+            <a
+              key={key}
+              href={'#' + key}
+              className={page === key ? active : ''}
+              aria-current={page === key ? 'page' : undefined}
+            >
+              {
+                {
+                  home: es ? 'Inicio' : 'Home',
+                  projects: es ? 'Proyectos' : 'Projects',
+                  cv: es ? 'CV' : 'CV / Resume',
+                }[key]
+              }
+            </a>
+          ))}
         </nav>
         <div className="flex items-center gap-3">
           <a
-            href={cv ? '#cv-contact' : '#contact'}
+            href={page === 'home' ? '#contact' : '#' + page + '-contact'}
             className="hidden rounded bg-black px-4 py-2 text-sm text-white sm:block"
           >
             {es ? 'Contacto' : 'Get in touch'}
@@ -57,7 +67,7 @@ function Header({ lang, cv, changeLanguage }: PageProps & { changeLanguage: () =
   )
 }
 
-function Footer({ lang, cv }: PageProps) {
+function Footer({ lang, page }: PageProps) {
   return (
     <footer className="mt-16 bg-panel py-16 md:mt-24">
       <div className="wrap flex flex-wrap items-center justify-between gap-8">
@@ -72,7 +82,7 @@ function Footer({ lang, cv }: PageProps) {
           <span>
             © {year} {profile.name}
           </span>
-          <a href={cv ? '#cv' : '#home'}>{lang === 'es' ? 'Volver arriba' : 'Back to top'} ↑</a>
+          <a href={'#' + page}>{lang === 'es' ? 'Volver arriba' : 'Back to top'} ↑</a>
         </div>
       </div>
     </footer>
@@ -82,30 +92,46 @@ function Footer({ lang, cv }: PageProps) {
 export default function App() {
   const [lang, setLang] = useState<Language>('en')
   const [hash, setHash] = useState(window.location.hash)
-  const cv = hash === '#cv' || hash === '#cv-contact'
+  const page =
+    hash === '#cv' || hash === '#cv-contact'
+      ? 'cv'
+      : hash === '#projects' || hash === '#projects-contact'
+        ? 'projects'
+        : 'home'
   useLayoutEffect(() => {
     const update = () => setHash(window.location.hash)
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
   useLayoutEffect(() => {
-    document.title = profile.name + (cv ? ' — CV' : ' — AI Engineer')
+    document.title =
+      profile.name +
+      ' — ' +
+      { cv: 'CV', home: 'AI Engineer', projects: lang === 'es' ? 'Proyectos' : 'Projects' }[page]
+  }, [page, lang])
+  useLayoutEffect(() => {
     const target = document.getElementById(hash.slice(1))
     if (target) {
       target.focus({ preventScroll: true })
       target.scrollIntoView()
     }
-  }, [hash, cv])
+  }, [hash, page])
   function changeLanguage() {
     const next = lang === 'en' ? 'es' : 'en'
     document.documentElement.lang = next
     setLang(next)
   }
   return (
-    <div id={cv ? 'cv' : 'home'}>
-      <Header lang={lang} cv={cv} changeLanguage={changeLanguage} />
-      {cv ? <Resume lang={lang} /> : <Home lang={lang} />}
-      <Footer lang={lang} cv={cv} />
+    <div id={page}>
+      <Header lang={lang} page={page} changeLanguage={changeLanguage} />
+      {page === 'projects' ? (
+        <Projects lang={lang} />
+      ) : page === 'cv' ? (
+        <Resume lang={lang} />
+      ) : (
+        <Home lang={lang} />
+      )}
+      <Footer lang={lang} page={page} />
     </div>
   )
 }

@@ -172,6 +172,9 @@ function SelectedWork({ lang }: Props) {
             </article>
           ))}
       </div>
+      <a className="btn mt-8 bg-black text-white" href="#projects">
+        {es ? 'Ver todos los proyectos' : 'View all projects'} <ArrowUpRight size={16} />
+      </a>
     </section>
   )
 }
