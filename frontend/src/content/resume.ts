@@ -14,8 +14,8 @@ export const languages = [
 ]
 
 export const summary = text(
-  'I build AI agents and automate business processes. At Liderman, I worked with managers to define requirements, built prototypes and tested them with users. I hold a master’s degree in Industrial Engineering from the University of Arizona.',
-  'Desarrollo agentes de IA y automatizo procesos de negocio. En Liderman definí requisitos con las gerencias, desarrollé prototipos y los probé con usuarios. Soy ingeniero industrial con maestría por University of Arizona.',
+  'I build AI agents and automate business processes. I work with teams to identify repetitive tasks, prototype solutions and test them with the people who use them. I hold a master’s degree in Industrial Engineering from the University of Arizona.',
+  'Desarrollo agentes de IA y automatizo procesos de negocio. Trabajo con los equipos para identificar tareas repetitivas, crear prototipos y probarlos con quienes los usan. Tengo una maestría en Ingeniería Industrial de la Universidad de Arizona.',
 )
 
 export const skills = [
