@@ -19,11 +19,13 @@ export const profile = {
     'Full-time roles, international contracts and professional collaborations',
     'Empleo a tiempo completo, contratos internacionales y colaboración profesional',
   ),
-  markets: [
-    text('US & Canada', 'EE. UU. y Canadá'),
-    text('Latin America', 'Latinoamérica'),
-    text('Europe', 'Europa'),
-  ],
+  international: {
+    title: text('US engineering teams', 'Equipos de EE. UU.'),
+    description: (company: string) => text(
+      `At ${company}, I worked remotely with US engineers and coordinated design requirements in English.`,
+      `En ${company} trabajé a distancia con ingenieros de EE. UU. y coordiné requisitos de diseño en inglés.`,
+    ),
+  },
   roles: ['AI Engineer', 'Machine Learning Engineer', 'Data Scientist', 'AI Data Engineer'],
 }
 

@@ -1,3 +1,5 @@
+import { education } from './content/resume'
+import { experiences } from './content/experiences'
 import { StudyLink } from './ProjectCard'
 import {
   ArrowDown,
@@ -14,45 +16,26 @@ type Props = { lang: Language }
 
 function Overview({ lang }: Props) {
   const es = lang === 'es'
+  const job = experiences.find((entry) => entry.id === 'shine-solar-design')
+  const degree = education.find((entry) => entry.id === 'arizona-ms')
   return (
     <aside className="col-span-full grid self-start gap-4 sm:grid-cols-2 lg:col-span-4 lg:mt-4 lg:grid-cols-1">
-      <div className="panel p-6">
-        <p className="label">{es ? 'Mercados de interés' : 'Target markets'}</p>
-        <p className="mt-5 flex items-baseline gap-3">
-          <span className="font-serif text-5xl">0{profile.markets.length}</span>
-          {es ? 'Regiones' : 'Regions'}
-        </p>
-        <p className="text-sm text-muted">{profile.markets.map((m) => m[lang]).join(' · ')}</p>
-      </div>
-      <div className="rounded-lg bg-panel p-6 text-accent">
-        <div className="label flex justify-between gap-2">
-          <span>{es ? 'Activación' : 'Activation'}</span>
-          <span>σ(x) · {es ? 'Sigmoide' : 'Sigmoid'}</span>
+      {job && (
+        <div className="panel p-6">
+          <p className="label">{es ? 'Experiencia internacional' : 'International experience'}</p>
+          <h2 className="mt-5 mb-2 text-3xl">{profile.international.title[lang]}</h2>
+          <p className="text-base text-muted">
+            {profile.international.description(job.company)[lang]}
+          </p>
         </div>
-        <svg
-          className="my-3 h-16 w-full"
-          viewBox="0 0 280 64"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 61 C95 61 100 59 140 32 S185 3 280 3 V64 H0Z"
-            fill="currentColor"
-            opacity=".08"
-          />
-          <path
-            d="M0 61 C95 61 100 59 140 32 S185 3 280 3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <circle cx="140" cy="32" r="4" fill="currentColor" />
-        </svg>
-        <div className="label flex justify-between">
-          <span>σ(0) = 0.5</span>
-          <span>0 &lt; σ(x) &lt; 1</span>
+      )}
+      {degree && (
+        <div className="rounded-lg bg-panel p-6">
+          <p className="label">{es ? 'Formación académica' : 'Academic background'}</p>
+          <h2 className="mt-5 mb-2 text-3xl">{degree.degree[lang]}</h2>
+          <p className="text-base text-muted">{degree.school} · {degree.year}</p>
         </div>
-      </div>
+      )}
     </aside>
   )
 }
